@@ -26,4 +26,4 @@ The site is a reconstruction, not an export of the original Strikingly design or
 
 The planning viewer and Google maps still use the existing external services. Their availability and privacy practices are outside this repository; they are not included in the static site. The original flags page also embeds a separate flag display and the Stanmore Tourist Board website; those embeds are not copied (the Tourist Board remains linked). The original events page did not expose a standalone event list, so this site lists articles categorised as events.
 
-GitHub Pages serves a generated snapshot from the `gh-pages` branch. Changes to the source do not automatically update that snapshot. No custom domain is configured; DNS changes and replacing the existing website require a separate decision.
+Changes pushed to `main` are automatically built and published to GitHub Pages by `.github/workflows/pages.yml`. Changes on other branches must first be merged into `main` to appear on the published site. No custom domain is configured; DNS changes and replacing the existing website require a separate decision.
