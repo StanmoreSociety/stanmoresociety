@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article>
+  <header class="post-heading">
+    {% if page.image %}<img class="post-cover" src="{{ page.image | relative_url }}" alt="">{% endif %}
+    <div class="wrap post-heading-inner">
+      <a class="back-link" href="{{ '/news/' | relative_url }}">← All news</a>
+      <p class="eyebrow">{{ page.date | date: "%-d %B %Y" }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.subtitle != "" %}<p class="lead">{{ page.subtitle | escape }}</p>{% endif %}
+    </div>
+  </header>
+  <div class="wrap article-content">
+    {{ content }}
+  </div>
+</article>

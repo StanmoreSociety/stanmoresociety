@@ -1,0 +1,77 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap hero-content">
+    <p class="eyebrow">For the protection of local interests</p>
+    <h1>The Stanmore Society.</h1>
+    <p>Protecting local interests since 1959.</p>
+    <a class="button button-light" href="mailto:{{ site.email }}">Contact us</a>
+  </div>
+</section>
+
+<section class="section section-pale">
+  <div class="wrap">
+    <div class="section-heading">
+      <div><p class="eyebrow">Our community</p><h2>Recently in Stanmore</h2></div>
+      <a class="text-link" href="{{ '/news/' | relative_url }}">More posts <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="cards">
+      {% assign frontpage_posts = site.categories.frontpage %}
+      {% for post in frontpage_posts limit: 5 %}
+        {% include post-card.html %}
+      {% else %}
+        <p>No news posts are currently available.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow">Our purpose</p><h2>What do we do?</h2></div></div>
+    <div class="feature-grid">
+      <article class="feature">
+        <img src="{{ '/assets/images/846824_882989.jpeg' | relative_url }}" alt="" loading="lazy">
+        <h3>Community Cohesion</h3>
+        <p>We strive to promote a strong sense of belonging among residents and local businesses, fostering connections and collaboration. We fly the flag for Stanmore, and you'll notice we mark special days throughout the year. We do not put flags on lamp posts.</p>
+      </article>
+      <article class="feature">
+        <img src="{{ '/assets/images/644429_381027.png' | relative_url }}" alt="" loading="lazy">
+        <h3>Environmental Protection</h3>
+        <p>Our commitment to protecting the Green Belt and local parks ensures that Stanmore's natural beauty is preserved for future generations. We work with Harrow Nature Conservation Forum, Friends of Canons Park, Friends of Stanmore Recreation Ground, and other local groups.</p>
+      </article>
+      <article class="feature">
+        <img src="{{ '/assets/images/240873_562844.jpeg' | relative_url }}" alt="" loading="lazy">
+        <h3>Active Engagement</h3>
+        <p>We actively monitor planning applications and engage with local authorities to advocate for the community's needs, and maintain the character of the area.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-pale" id="team">
+  <div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow">People behind our mission</p><h2>Our team</h2></div></div>
+    <div class="team-grid">
+      {% for member in site.data.team %}
+      <article class="team-member">
+        <img src="{{ '/assets/images/' | append: member.image | relative_url }}" alt="{{ member.name | escape }}" loading="lazy">
+        <div><h3>{{ member.name | escape }}</h3>{% if member.role %}<p class="role">{{ member.role | escape }}</p>{% endif %}
+        {% if member.description %}<p>{{ member.description | escape }}</p>{% endif %}</div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="join">
+  <div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow">Become a member</p><h2>Join us, support Stanmore</h2></div></div>
+    <div class="membership-grid">
+      <article class="membership"><h3>Annual</h3><p class="price">£12 <small>per year</small></p><p>Come to our meetings, receive our newsletters, take part, maybe join the committee. If you can, allow us to claim Gift Aid.</p><a class="button" href="mailto:{{ site.email }}?subject=Annual%20membership">Enquire about membership</a></article>
+      <article class="membership featured"><p class="eyebrow">Best value</p><h3>Lifetime</h3><p class="price">£50 <small>one payment, forever</small></p><p>Save money and never worry about renewing. If you can, allow us to claim Gift Aid for maximum goodness.</p><a class="button" href="mailto:{{ site.email }}?subject=Lifetime%20membership">Enquire about membership</a></article>
+      <article class="membership"><h3>Corporate</h3><p class="price">£75 <small>once, forever</small></p><p>We welcome business members, for life, with one single payment! We hope you'll provide extra support in the village centre. Plus, receive our decal for your window.</p><a class="button" href="mailto:{{ site.email }}?subject=Corporate%20membership">Enquire about membership</a></article>
+    </div>
+  </div>
+</section>

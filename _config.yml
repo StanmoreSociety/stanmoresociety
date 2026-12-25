@@ -1,0 +1,13 @@
+title: The Stanmore Society
+description: Protecting local interests since 1959.
+email: enquiries@stanmoresociety.org.uk
+baseurl: ""
+url: ""
+markdown: kramdown
+timezone: Europe/London
+permalink: /blog/:title/
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor

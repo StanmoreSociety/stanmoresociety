@@ -1,0 +1,13 @@
+---
+layout: page
+title: News
+intro: Updates from the Stanmore Society and our local community.
+permalink: /news/
+---
+<div class="cards">
+  {% for post in site.posts %}
+    {% include post-card.html %}
+  {% else %}
+    <p>No news posts are currently available.</p>
+  {% endfor %}
+</div>

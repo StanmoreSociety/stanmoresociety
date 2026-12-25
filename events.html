@@ -1,0 +1,13 @@
+---
+layout: page
+title: Events
+intro: Events and activities shared by the Stanmore Society.
+permalink: /events/
+---
+<div class="cards">
+  {% for post in site.categories.events %}
+    {% include post-card.html %}
+  {% else %}
+    <p>No events are currently listed.</p>
+  {% endfor %}
+</div>
