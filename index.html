@@ -3,7 +3,6 @@ layout: default
 ---
 <section class="hero">
   <div class="wrap hero-content">
-    <p class="eyebrow">For the protection of local interests</p>
     <h1>The Stanmore Society.</h1>
     <p>Protecting local interests since 1959.</p>
     <a class="button button-light" href="mailto:{{ site.email }}">Contact us</a>
@@ -13,7 +12,7 @@ layout: default
 <section class="section section-pale">
   <div class="wrap">
     <div class="section-heading">
-      <div><p class="eyebrow">Our community</p><h2>Recently in Stanmore</h2></div>
+      <h2>Recently in Stanmore</h2>
       <a class="text-link" href="{{ '/news/' | relative_url }}">More posts <span aria-hidden="true">→</span></a>
     </div>
     <div class="cards">
@@ -29,7 +28,7 @@ layout: default
 
 <section class="section">
   <div class="wrap">
-    <div class="section-heading"><div><p class="eyebrow">Our purpose</p><h2>What do we do?</h2></div></div>
+    <div class="section-heading"><h2>What do we do?</h2></div>
     <div class="feature-grid">
       <article class="feature">
         <img src="{{ '/assets/images/846824_882989.jpeg' | relative_url }}" alt="" loading="lazy">
@@ -52,7 +51,7 @@ layout: default
 
 <section class="section section-pale" id="team">
   <div class="wrap">
-    <div class="section-heading"><div><p class="eyebrow">People behind our mission</p><h2>Our team</h2></div></div>
+    <div class="section-heading"><h2>Our team</h2></div>
     <div class="team-grid">
       {% for member in site.data.team %}
       <article class="team-member">
@@ -67,7 +66,7 @@ layout: default
 
 <section class="section" id="join">
   <div class="wrap">
-    <div class="section-heading"><div><p class="eyebrow">Become a member</p><h2>Join us, support Stanmore</h2></div></div>
+    <div class="section-heading"><h2>Join us, support Stanmore</h2></div>
     <div class="membership-grid">
       <article class="membership"><h3>Annual</h3><p class="price">£12 <small>per year</small></p><p>Come to our meetings, receive our newsletters, take part, maybe join the committee. If you can, allow us to claim Gift Aid.</p><a class="button" href="mailto:{{ site.email }}?subject=Annual%20membership">Enquire about membership</a></article>
       <article class="membership featured"><p class="eyebrow">Best value</p><h3>Lifetime</h3><p class="price">£50 <small>one payment, forever</small></p><p>Save money and never worry about renewing. If you can, allow us to claim Gift Aid for maximum goodness.</p><a class="button" href="mailto:{{ site.email }}?subject=Lifetime%20membership">Enquire about membership</a></article>
