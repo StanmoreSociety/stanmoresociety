@@ -118,6 +118,13 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
 .page-content { padding-top: 3.5rem; padding-bottom: 5rem; }
 .content-section { margin: 0 0 4rem; }
 .content-section:last-child { margin-bottom: 0; }
+#flag-days { margin-bottom: 1.5rem; }
+.flag-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
+.flag-card { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line); background: var(--pale); }
+.flag-card img { width: min(100%, 240px); max-height: 160px; object-fit: contain; object-position: left center; }
+.flag-card h3 { margin-bottom: .35rem; }
+.flag-card p { margin-bottom: .6rem; }
+.flag-card .flag-credit { margin-bottom: 0; color: var(--muted); font-size: .8rem; }
 .prose { max-width: 70ch; }
 .prose h3 { margin-top: 2rem; }
 .embed { display: block; width: 100%; max-width: 100%; border: 1px solid var(--line); border-radius: .25rem; background: var(--pale); }

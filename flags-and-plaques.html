@@ -4,17 +4,44 @@ title: Flags & plaques
 intro: Noticed the flags on the flagpole outside Bernays Hall? It's our way of making life a little bit more interesting.
 permalink: /flags-and-plaques/
 ---
-<p>Special thanks to Rob who does most of the work.</p>
 <section class="content-section">
-  <h2>Recent flags</h2>
-  <div class="cards">
-    {% for post in site.categories.flags limit: 3 %}
-      {% include post-card.html %}
-    {% else %}
-      <p>No flag updates are currently available.</p>
-    {% endfor %}
+  <div id="flag-days" hidden aria-live="polite">
+    <h2>Flags for today</h2>
+    <p>The flag shown may not always match the flag flying today.</p>
+    <div class="flag-cards"></div>
+    <p class="flag-error" hidden>Today's flag information is unavailable. Please try again later.</p>
   </div>
+  <p>Special thanks to Rob who does most of the work.</p>
 </section>
+<noscript><p>Enable JavaScript to see flags associated with today's date.</p></noscript>
+<template id="default-flag">
+  <article class="flag-card">
+    <img data-src="{{ '/assets/images/flags/union-flag.svg' | relative_url }}" alt="Union flag">
+    <div>
+      <h3>Union flag</h3>
+      <p>The Union flag is flown when no other flag is designated.</p>
+      <p class="flag-credit">Image: <a href="https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_(1-2).svg">Wikimedia Commons</a>.</p>
+    </div>
+  </article>
+</template>
+{% for flag in site.data.flag_days %}
+  <template class="flag-day" data-month="{{ flag.month }}" {% if flag.day %}data-day="{{ flag.day }}"{% endif %} {% if flag.rule %}data-rule="{{ flag.rule | escape }}"{% endif %} {% if flag.year %}data-year="{{ flag.year }}"{% endif %}>
+    <article class="flag-card">
+      {% if flag.image %}
+        {% assign flag_image = flag.image | prepend: '/assets/images/flags/' | relative_url %}
+      {% else %}
+        {% assign flag_image = flag.remote | prepend: 'https://upload.wikimedia.org/wikipedia/commons/' %}
+      {% endif %}
+      <img data-src="{{ flag_image | escape }}" alt="{{ flag.name | escape }} flag">
+      <div>
+        <h3>{{ flag.name | escape }}</h3>
+        <p>{{ flag.note | escape }}</p>
+        <p class="flag-credit">Image: <a href="https://commons.wikimedia.org/wiki/File:{{ flag.file | uri_escape }}">Wikimedia Commons</a>{% if flag.author %}, {{ flag.author | escape }}{% endif %}{% if flag.licence %}, <a href="{{ flag.licence_url | escape }}">{{ flag.licence | escape }}</a>, unchanged{% endif %}.</p>
+      </div>
+    </article>
+  </template>
+{% endfor %}
+<script src="{{ '/assets/js/flag-days.js' | relative_url }}" defer></script>
 <section class="content-section">
   <h2>Harrow Heritage Trust brown plaques</h2>
   <p>Can you find all the Harrow Heritage Trust brown plaques in Stanmore?</p>
