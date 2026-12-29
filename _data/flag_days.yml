@@ -1,0 +1,44 @@
+- { name: Middlesex, month: 5, day: 16, note: "The Battle of Albuera took place in 1811.", file: "Flag of Middlesex.svg", image: "flag-of-middlesex.svg" }
+- { name: Bermuda, month: 5, rule: fourth-friday, note: "Bermuda Day is celebrated on the fourth Friday in May.", file: "Flag of Bermuda.svg", remote: "b/bf/Flag_of_Bermuda.svg" }
+- { name: Wessex, month: 5, day: 25, note: "St Aldhelm's Day.", file: "Flag of Wessex.svg", remote: "e/e0/Flag_of_Wessex.svg", author: "121.92.79.135", licence: "CC BY-SA 3.0", licence_url: "https://creativecommons.org/licenses/by-sa/3.0/" }
+- { name: Kent, month: 5, day: 26, note: "St Augustine's Day.", file: "Flag of Kent.svg", image: "flag-of-kent.svg", author: "Richard Thompson", licence: "CC BY-SA 3.0", licence_url: "https://creativecommons.org/licenses/by-sa/3.0/" }
+- { name: Anguilla, month: 5, day: 30, note: "Anguilla Day.", file: "Flag of Anguilla.svg", remote: "b/b4/Flag_of_Anguilla.svg" }
+- { name: Northumberland, month: 5, rule: last-sunday, note: "Northumberland Day is celebrated on the last Sunday in May.", file: "Flag of Northumberland.svg", image: "flag-of-northumberland.svg" }
+- { name: Dorset, month: 6, day: 1, note: "St Wite's Day.", file: "Flag of Dorset.svg", remote: "d/df/Flag_of_Dorset.svg" }
+- { name: Pembrokeshire, month: 6, day: 1, note: "Pembrokeshire Day.", file: "Flag of Pembrokeshire.svg", remote: "f/f7/Flag_of_Pembrokeshire.svg" }
+- { name: Devon, month: 6, day: 4, note: "St Petroc's Day.", file: "Flag of Devon.svg", remote: "a/a8/Flag_of_Devon.svg" }
+- { name: Wiltshire, month: 6, day: 5, note: "Wiltshire Day.", file: "County Flag of Wiltshire.svg", image: "county-flag-of-wiltshire.svg" }
+- { name: Falkland Islands, month: 6, day: 14, note: "Liberation Day.", file: "Flag of the Falkland Islands.svg", remote: "8/83/Flag_of_the_Falkland_Islands.svg" }
+- { name: Sussex, month: 6, day: 16, note: "St Richard's Day.", file: "Flag of Sussex.svg", image: "flag-of-sussex.svg" }
+- { name: Shetland, month: 6, day: 21, note: "Midsummer Day.", file: "Flag of Shetland.svg", remote: "0/0a/Flag_of_Shetland.svg" }
+- { name: Suffolk, month: 6, day: 21, note: "Midsummer Day.", file: "County Flag of Suffolk.svg", image: "county-flag-of-suffolk.svg", author: "Vexilo", licence: "CC BY-SA 4.0", licence_url: "https://creativecommons.org/licenses/by-sa/4.0/" }
+- { name: Mercia, month: 6, day: 22, note: "St Alban's Day.", file: "Flag of Mercia (2014).svg", remote: "7/7c/Flag_of_Mercia_%282014%29.svg" }
+- { name: British Virgin Islands, year: 2026, month: 7, day: 6, note: "Virgin Islands Day.", file: "Flag of the British Virgin Islands.svg", remote: "4/42/Flag_of_the_British_Virgin_Islands.svg" }
+- { name: British Virgin Islands, year: 2027, month: 7, day: 5, note: "Virgin Islands Day.", file: "Flag of the British Virgin Islands.svg", remote: "4/42/Flag_of_the_British_Virgin_Islands.svg" }
+- { name: Cayman Islands, month: 7, rule: first-monday, note: "Constitution Day is observed on the first Monday in July.", file: "Flag of the Cayman Islands.svg", image: "flag-of-the-cayman-islands.svg" }
+- { name: Isle of Man, month: 7, rule: tynwald, note: "Tynwald Day is observed on 5 July, or the following Monday if it falls at a weekend.", file: "Flag of the Isle of Man.svg", remote: "b/bc/Flag_of_the_Isle_of_Man.svg" }
+- { name: Black Country, month: 7, day: 14, note: "The Newcomen engine was unveiled in 1712.", file: "Black Country Flag.svg", image: "black-country-flag.svg" }
+- { name: Hampshire, month: 7, day: 15, note: "St Swithin's Day.", file: "County Flag of Hampshire.svg", image: "county-flag-of-hampshire.svg" }
+- { name: Norfolk, month: 7, day: 27, note: "A day to celebrate Norfolk.", file: "Flag of Norfolk.svg", remote: "3/3f/Flag_of_Norfolk.svg" }
+- { name: Buckinghamshire, month: 7, day: 28, note: "The first Stoke Mandeville Games, a forerunner of the Paralympics, took place in 1948.", file: "Flag of Buckinghamshire.svg", image: "flag-of-buckinghamshire.svg", author: "The Flag Institute" }
+- { name: Yorkshire, month: 8, day: 1, note: "The Battle of Minden took place in 1759.", file: "Flag of Yorkshire.svg", remote: "d/db/Flag_of_Yorkshire.svg" }
+- { name: North Riding of Yorkshire, month: 8, day: 22, note: "The Battle of the Standard took place in 1138.", file: "Flag of North Riding of Yorkshire.svg", remote: "3/3e/Flag_of_North_Riding_of_Yorkshire.svg" }
+- { name: East Riding of Yorkshire, month: 8, day: 24, note: "William Wilberforce was born in 1759.", file: "Flag of the East Riding of Yorkshire.svg", remote: "d/d6/Flag_of_the_East_Riding_of_Yorkshire.svg", author: "Vexilo", licence: "CC BY-SA 3.0", licence_url: "https://creativecommons.org/licenses/by-sa/3.0/" }
+- { name: Turks and Caicos Islands, month: 8, day: 30, note: "Constitution Day.", file: "Flag of the Turks and Caicos Islands.svg", remote: "a/a0/Flag_of_the_Turks_and_Caicos_Islands.svg" }
+- { name: Northumbria, month: 8, day: 31, note: "St Aidan's Day.", file: "Flag of Northumbria.svg", image: "flag-of-northumbria.svg" }
+- { name: Gibraltar, month: 9, day: 10, note: "Gibraltar Day.", file: "Flag of Gibraltar.svg", remote: "0/02/Flag_of_Gibraltar.svg" }
+- { name: Rutland, month: 9, day: 13, note: "The Grand Assault of Gibraltar took place in 1782.", file: "Rutland County Flag.svg", remote: "1/1a/Rutland_County_Flag.svg" }
+- { name: Gloucestershire, month: 9, day: 21, note: "A day to celebrate Gloucestershire.", file: "Severn Cross.svg", remote: "3/3d/Severn_Cross.svg" }
+- { name: Derbyshire, month: 9, day: 22, note: "Derbyshire Flag Day.", file: "Derbyshire flag.svg", remote: "2/2b/Derbyshire_flag.svg" }
+- { name: Cumberland, month: 9, day: 24, note: "John Peel was baptised in 1777.", file: "Flag of Cumberland.svg", remote: "c/ca/Flag_of_Cumberland.svg" }
+- { name: Monmouthshire, month: 9, day: 25, note: "St Cadoc's Day.", file: "Flag of Monmouthshire.svg", remote: "e/e3/Flag_of_Monmouthshire.svg", author: "NikNaks", licence: "CC BY-SA 3.0", licence_url: "https://creativecommons.org/licenses/by-sa/3.0/" }
+- { name: Westmorland, month: 9, day: 29, note: "The first Earl of Westmorland was created in 1397.", file: "Flag of Westmorland.svg", remote: "c/cd/Flag_of_Westmorland.svg" }
+- { name: Lincolnshire, month: 10, day: 1, note: "The Lincolnshire Uprising began in 1536.", file: "Flag of Lincolnshire.svg", remote: "c/c8/Flag_of_Lincolnshire.svg" }
+- { name: United Nations, month: 10, day: 24, note: "United Nations Day.", file: "Flag of the United Nations.svg", image: "flag-of-the-united-nations.svg" }
+- { name: Northamptonshire, month: 10, day: 25, note: "St Crispin's Day.", file: "Flag of Northamptonshire.svg", remote: "3/35/Flag_of_Northamptonshire.svg" }
+- { name: Essex, month: 10, day: 26, note: "St Cedd's Day.", file: "Flag of Essex.svg", image: "flag-of-essex.svg" }
+- { name: Lancashire, month: 11, day: 27, note: "Lancashire first sent representatives to Parliament in 1295.", file: "Flag of Lancashire.svg", remote: "e/e2/Flag_of_Lancashire.svg", author: "Wereon", licence: "CC BY-SA 3.0", licence_url: "https://creativecommons.org/licenses/by-sa/3.0/" }
+- { name: Bedfordshire, month: 11, day: 28, note: "John Bunyan was born in 1628.", file: "Bedfordshire County Flag.svg", image: "bedfordshire-county-flag.svg" }
+- { name: Caernarfonshire, month: 11, day: 28, note: "Owain Gwynedd died in 1170.", file: "Flag of Caernarfonshire.svg", remote: "5/5e/Flag_of_Caernarfonshire.svg" }
+- { name: Scotland, month: 11, day: 30, note: "St Andrew's Day.", file: "Flag of Scotland.svg", remote: "1/10/Flag_of_Scotland.svg" }
+- { name: Alderney, month: 12, day: 5, note: "Homecoming Day.", file: "Flag of Alderney.svg", image: "flag-of-alderney.svg", author: "Denelson83", licence: "CC BY-SA 4.0", licence_url: "https://creativecommons.org/licenses/by-sa/4.0/" }
