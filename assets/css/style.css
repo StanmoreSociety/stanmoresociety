@@ -165,11 +165,12 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
 .article-content { max-width: 70ch; padding-block: 3rem 5rem; font-size: 1.125rem; overflow-wrap: anywhere; }
 .article-content img { max-height: 800px; margin: 1.5rem auto; object-fit: contain; }
 .article-content h2, .article-content h3 { margin-top: 2rem; }
-.site-footer { color: #e3ebe3; background: var(--deep-green); padding: 3rem 0; }
+.site-footer { color: #e3ebe3; background: var(--green); padding: 3rem 0; }
 .footer-inner { display: flex; justify-content: space-between; gap: 2rem; }
 .site-footer strong { color: white; font: 600 1.5rem "Source Serif 4", Georgia, serif; }
 .site-footer p { margin: .4rem 0 0; font-size: .9rem; }
 .site-footer a { color: white; }
+.site-footer a:focus-visible { outline-color: white; }
 @media (max-width: 1000px) {
   .header-inner { flex-direction: column; padding: 1rem 0; gap: .75rem; }
   .brand { flex: auto; }
