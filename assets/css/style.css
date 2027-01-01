@@ -32,8 +32,8 @@
 }
 :root {
   --ink: #203029;
-  --green: #214f38;
-  --deep-green: #153a2a;
+  --green: #356f3c; /* the lettering in the logo */
+  --deep-green: #214626;
   --accent: #b68243;
   --muted: #56645c;
   --pale: #f8f9f5;
@@ -124,7 +124,7 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
 .membership .price small { display: block; margin-top: .35rem; color: var(--muted); font: .9rem "Source Sans 3", system-ui, sans-serif; }
 .membership > p:not(.price):not(.eyebrow) { color: var(--muted); }
 .membership .button { margin-top: auto; }
-.page-heading { background: var(--deep-green); color: white; padding: 4rem 0; }
+.page-heading { background: var(--green); color: white; padding: 4rem 0; }
 .page-heading h1 { margin-bottom: .3em; }
 .page-heading .eyebrow { color: #e4c395; }
 .lead { max-width: 760px; font-size: 1.2rem; }
