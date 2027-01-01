@@ -83,7 +83,7 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
 .button:hover { background: var(--deep-green); color: white; }
 .button-light { border-color: white; color: var(--deep-green); background: white; }
 .button-light:hover { color: var(--deep-green); background: #e8eee6; }
-.section { padding: clamp(4rem, 7vw, 6.5rem) 0; }
+.section { padding: clamp(2rem, 3.5vw, 3.25rem) 0; }
 .section-pale { background: var(--pale); }
 .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2rem; }
 .section-heading h2 { margin-bottom: 0; }
