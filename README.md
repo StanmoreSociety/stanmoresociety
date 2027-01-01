@@ -24,6 +24,7 @@ Open the address printed by Jekyll (normally <http://127.0.0.1:4000/>). Stop the
 - Newsletter PDFs are stored in `assets/documents/` and listed in `newsletters.html`.
 - News items are in `_posts`, with their publication dates, categories and original `/blog/...` paths. Add a dated Markdown or HTML file to publish a new item in a future build.
 - Photographs and other site assets are in `assets/`; the CSS is in `assets/css/style.css`.
+- Cards share five pastel tints, defined at the top of the CSS: `--leaf`, `--sky`, `--stone`, `--heather` and `--brick`. Grids cycle through them in that order; councillors are all `--brick`.
 - The four green-space card photographs are temporary images in `assets/images/green-spaces/`; replace the image paths in `planning.html` when local photographs are available.
 - Source Sans 3 and Source Serif 4 are hosted locally in `assets/fonts/`, alongside their Open Font License notices.
 - Site details and an optional GitHub Pages `baseurl` are in `_config.yml`.
