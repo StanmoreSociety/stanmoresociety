@@ -34,3 +34,33 @@ The embedded planning blog and Google maps use external services. Their availabi
 Changes pushed to `main` are automatically built and published to GitHub Pages by `.github/workflows/pages.yml`. Changes on other branches must first be merged into `main` to appear on the published site. No custom domain is configured; DNS changes and replacing the existing website require a separate decision.
 
 The flag calendar checks can be run with `node --test test/flag-days.test.js`.
+
+## Blog by email
+
+Committee members can email a rough draft, a photo or a poster to the blog mailbox. About every half hour, `.github/workflows/blog-inbox.yml` collects new mail, has Copilot write a short post and opens a pull request. Merging it publishes the post; closing it discards it.
+
+**Sending:** write the gist in the subject and body, and attach any pictures (JPEG, PNG or iPhone HEIC) or a Word document. PDFs are not used.
+
+**Before you send:** the repository is public, so the draft and pictures can be seen in the pull request before approval, and may remain available after it is closed. Do not send anything confidential. Use the mailbox only for blog drafts.
+
+**The mailbox:** handled emails are moved to `Processed`, `Rejected` (unlisted or unverifiable sender, automatic reply, or nothing to publish) or `Failed`. Move an email back to the inbox to try it again. The reason appears in the workflow run log. Check Gmail's Spam folder if nothing happens.
+
+### Setting up
+
+1. For the Gmail mailbox, turn on 2-Step Verification and create an [app password](https://myaccount.google.com/apppasswords).
+2. In the repository's **Settings → Environments**, create `blog-inbox`, limit its deployment branches to `main`, and add these secrets:
+   - `BLOG_MAILBOX_USER`: the mailbox address.
+   - `BLOG_MAILBOX_PASSWORD`: the app password.
+   - `BLOG_SENDERS`: the addresses allowed to send drafts, separated by commas or new lines.
+   - `COPILOT_TOKEN`: a fine-grained personal access token with the "Copilot Requests" permission, which bills that person's Copilot seat. Without it the workflow's own token is used, which works only if the organisation's Copilot policy and billing allow it.
+3. In **Settings → Actions → General**, tick **Allow GitHub Actions to create and approve pull requests** (the organisation may have to allow it first). Approval by a code owner is still required to merge.
+
+Until the mailbox secrets exist, the workflow does nothing. GitHub pauses scheduled workflows in a public repository after 60 days without activity; re-enable it from the **Actions** tab. To run it at once, use **Run workflow** there.
+
+### Testing
+
+```sh
+pip install pillow==13.0.0 pillow-heif==1.9.0
+python3 -m unittest discover -s test
+python3 .github/scripts/blog_inbox.py --preview draft.eml   # needs Copilot CLI; writes to _preview/
+```
