@@ -41,7 +41,7 @@ The flag calendar checks can be run with `node --test test/flag-days.test.js`.
 
 Committee members can email a rough draft, a photo or a poster to the blog mailbox. About every half hour, `.github/workflows/blog-inbox.yml` collects new mail, has Copilot write a short post and opens a pull request. Merging it publishes the post; closing it discards it.
 
-**Sending:** write the gist in the subject and body, and attach any pictures (JPEG, PNG or iPhone HEIC) or a Word document. Pictures that an email only links to, as forwarded newsletters often do, are downloaded. PDFs, pictures inside Word documents and links you have to click are not used. Very small pictures and linked banners are taken to be decoration, so send photos at medium size or larger. Check that the pull request includes the right pictures, and that we may publish them.
+**Sending:** write the gist in the subject and body, and attach any pictures (JPEG, PNG or iPhone HEIC) or a Word document. Pictures that an email only links to, as forwarded newsletters often do, are downloaded. PDFs, pictures inside Word documents and links you have to click are not used. Very small pictures and linked banners are taken to be decoration, so send photos at medium size or larger. For a coming event, include the date, which goes in the post's title. Check that the pull request includes the right pictures, and that we may publish them.
 
 **Before you send:** the repository is public, so the draft and pictures can be seen in the pull request before approval, and may remain available after it is closed. Do not send anything confidential. Apart from Harrow's planning emails (below), use the mailbox only for blog drafts.
 

@@ -20,6 +20,11 @@ Writing rules:
   one was left out.
 - For an event, give "**When:**" and "**Where:**" lines, as far as they are known. End a line
   with two spaces to break it.
+- If an event is still to come when the email is sent, put its date in the title, for example
+  "Cuppa with a Copper, 12 January", even if the sender suggested a title without one. The website
+  shows no posting date on its news cards, so readers rely on the title. If there are several
+  dates, give the range or the next one. If the date is not known, leave it out of the title and
+  say so in "checks".
 - The body is Markdown: no headings for the title, no images, no HTML.
 
 JSON fields:
