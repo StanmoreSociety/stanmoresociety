@@ -45,6 +45,8 @@ jobs:
         if: steps.mail.outputs.pending == 'true'
         env:
           BLOG_SENDERS: ${{ secrets.BLOG_SENDERS }}
+          PLANNING_SENDERS: ${{ secrets.PLANNING_SENDERS }}
+          PLANNING_TOKEN: ${{ secrets.PLANNING_TOKEN }}
           COPILOT_GITHUB_TOKEN: ${{ secrets.COPILOT_TOKEN }}
           GH_TOKEN: ${{ github.token }}
         run: python .github/scripts/blog_inbox.py

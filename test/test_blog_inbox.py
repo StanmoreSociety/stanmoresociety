@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import json
 import pathlib
 import subprocess
 import sys
@@ -168,6 +169,74 @@ class Collect(unittest.TestCase):
         self.assertEqual({1: "Failed", 2: "Rejected"}, mailbox.moved)
         self.assertNotIn("secret words", log.getvalue())
         self.assertNotIn("example.org", log.getvalue())
+
+
+HARROW_PASS = "mx.google.com; dkim=pass header.i=@harrow.gov.uk"
+
+
+def notice(sender="Harrow Planning <planning@harrow.gov.uk>", results=HARROW_PASS):
+    message = mail(sender, (results,), "Application Reference - PL/1234/26\nassess PL/9999/26")
+    message["Subject"] = "Planning Application- PL/1234/26 - 1 High Street, HA7 1AA"
+    message["Date"] = "Mon, 04 Jan 2027 10:00:00 +0000"
+    return message
+
+
+class Planning(unittest.TestCase):
+    def collect(self, message, token="t", code=0):
+        mailbox, posted, log = Mailbox(message.as_bytes()), [], io.StringIO()
+
+        def gh(command, input=None, env=None, **_):
+            self.assertEqual(token, env["GH_TOKEN"])
+            if input:
+                posted.append(json.loads(input)["body"])
+            reply = "{}" if input else '[{"number": 4}]'
+            return subprocess.CompletedProcess(command, code, reply, "gh: Bad credentials (HTTP 401)")
+
+        with (
+            mock.patch.dict("os.environ", {"BLOG_SENDERS": "ann@example.org", "PLANNING_TOKEN": token}),
+            mock.patch.object(blog_inbox.subprocess, "run", gh),
+            mock.patch.object(blog_inbox, "ask_ai") as ai,
+            contextlib.redirect_stdout(log),
+        ):
+            failed = blog_inbox.collect(mailbox)
+        ai.assert_not_called()
+        self.assertNotIn("High Street", log.getvalue())
+        return failed, mailbox.moved, posted
+
+    def test_a_notice_is_posted_dated_and_never_as_a_command(self):
+        failed, moved, posted = self.collect(notice())
+
+        self.assertEqual((0, {1: "Planning"}), (failed, moved))
+        self.assertTrue(
+            posted[0].startswith(
+                "Subject: Planning Application- PL/1234/26 - 1 High Street, HA7 1AA\n"
+                "From: Harrow Planning\nDate: 4 January 2027\n\nApplication Reference"
+            )
+        )
+
+    def test_a_notice_attached_to_a_members_email_is_included(self):
+        outer = mail(text="See attached")
+        outer["Subject"] = "Fwd: Planning Application- PL/1234/26 - 1 High Street"
+        outer.add_attachment(notice())
+
+        _, moved, posted = self.collect(outer)
+
+        self.assertEqual({1: "Planning"}, moved)
+        self.assertIn("From: Harrow Planning\nDate: 4 January 2027", posted[0])
+        self.assertIn("Application Reference - PL/1234/26", posted[0])
+
+    def test_an_unverified_notice_is_not_passed_on(self):
+        for message in (
+            notice(results="mx.google.com; dkim=fail header.i=@harrow.gov.uk"),
+            notice("x@notharrow.gov.uk", "mx.google.com; dmarc=pass header.from=notharrow.gov.uk"),
+        ):
+            failed, moved, posted = self.collect(message)
+            self.assertEqual((1, {1: "Failed"}, []), (failed, moved, posted))
+
+    def test_a_notice_stays_in_the_inbox_until_it_can_be_posted(self):
+        self.assertEqual((1, {}, []), self.collect(notice(), token=""))
+        failed, moved, _ = self.collect(notice(), code=1)
+        self.assertEqual((1, {}), (failed, moved))
 
 
 class Publish(unittest.TestCase):

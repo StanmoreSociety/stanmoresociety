@@ -43,9 +43,15 @@ Committee members can email a rough draft, a photo or a poster to the blog mailb
 
 **Sending:** write the gist in the subject and body, and attach any pictures (JPEG, PNG or iPhone HEIC) or a Word document. Pictures that an email only links to, as forwarded newsletters often do, are downloaded. PDFs, pictures inside Word documents and links you have to click are not used. Very small pictures and linked banners are taken to be decoration, so send photos at medium size or larger. Check that the pull request includes the right pictures, and that we may publish them.
 
-**Before you send:** the repository is public, so the draft and pictures can be seen in the pull request before approval, and may remain available after it is closed. Do not send anything confidential. Use the mailbox only for blog drafts.
+**Before you send:** the repository is public, so the draft and pictures can be seen in the pull request before approval, and may remain available after it is closed. Do not send anything confidential. Apart from Harrow's planning emails (below), use the mailbox only for blog drafts.
 
-**The mailbox:** handled emails are moved to `Processed`, `Rejected` (unlisted or unverifiable sender, automatic reply, or nothing to publish) or `Failed`. Move an email back to the inbox to try it again. The reason appears in the workflow run log. Check Gmail's Spam folder if nothing happens.
+**The mailbox:** handled emails are moved to `Processed`, `Rejected` (unlisted or unverifiable sender, automatic reply, or nothing to publish), `Failed` or `Planning`. Move an email back to the inbox to try it again. The reason appears in the workflow run log. Check Gmail's Spam folder if nothing happens.
+
+### Planning emails
+
+An email whose subject contains `Planning Application- PL/1234/26` is never drafted as a post. Its text is added to the *Harrow inbox* issue in the private [planning-watch](https://github.com/StanmoreSociety/planning-watch) repository, which takes it from there, and the email moves to `Planning`. Attachments are not passed on.
+
+It may be redirected or sent by Harrow (`harrow.gov.uk`), or forwarded by anyone in `BLOG_SENDERS` or `PLANNING_SENDERS`. If the sender cannot be verified, it moves to `Failed` and the run fails. If planning-watch cannot be reached, it stays in the inbox, each run fails and it is tried again.
 
 ### Setting up
 
@@ -55,6 +61,8 @@ Committee members can email a rough draft, a photo or a poster to the blog mailb
    - `BLOG_MAILBOX_PASSWORD`: the app password.
    - `BLOG_SENDERS`: the addresses allowed to send drafts, separated by commas or new lines.
    - `COPILOT_TOKEN`: a fine-grained personal access token with the "Copilot Requests" permission, which bills that person's Copilot seat. Without it the workflow's own token is used, which works only if the organisation's Copilot policy and billing allow it.
+   - `PLANNING_TOKEN`: a fine-grained personal access token owned by the `StanmoreSociety` organisation, limited to the `planning-watch` repository with **Issues: read and write**. It must belong to someone listed under `notify` in planning-watch, or the comments are ignored.
+   - `PLANNING_SENDERS` (optional): people who may forward planning emails but not blog drafts.
 3. In **Settings → Actions → General**, tick **Allow GitHub Actions to create and approve pull requests** (the organisation may have to allow it first). Approval by a code owner is still required to merge.
 
 Until the mailbox secrets exist, the workflow does nothing. GitHub pauses scheduled workflows in a public repository after 60 days without activity; re-enable it from the **Actions** tab. To run it at once, use **Run workflow** there.

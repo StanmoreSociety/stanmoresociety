@@ -1,5 +1,7 @@
 """Turn emails in the blog mailbox into pull requests for review.
 
+Harrow's planning notices are passed to the planning-watch repository instead.
+
 The repository is public and so are its Actions logs: never print message content,
 subjects or addresses.
 """
@@ -42,9 +44,18 @@ OPENED = "pull request opened"
 NOTHING = "the AI did not find anything to publish"
 BOT = ("github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github.com")
 
+# Harrow's planning notices go to the private repository instead of becoming blog posts.
+PLANNING_SUBJECT = re.compile(r"planning application\s*[-–—]\s*PL?/\d{4}/\d{2}\b", re.I)
+PLANNING_REPO = "StanmoreSociety/planning-watch"
+PLANNING_DOMAIN = "harrow.gov.uk"
+
 
 class CommandError(RuntimeError):
     """A git, gh, mailbox or Copilot failure whose message is safe to log."""
+
+
+class RetryLater(CommandError):
+    """The email could not be passed on, so it must stay in the inbox."""
 
 
 # Reading the email
@@ -405,6 +416,88 @@ def publish(branch, files, title, body):
     run("gh", "pr", "create", "--base", "main", "--head", branch, "--title", title, "--body", body)
 
 
+# Planning notices
+
+
+def from_harrow(sender):
+    domain = (sender or "").rpartition("@")[2]
+    return domain == PLANNING_DOMAIN or domain.endswith("." + PLANNING_DOMAIN)
+
+
+def notice_header(message):
+    """planning-watch dates a notice from the lines that follow a From line naming Harrow."""
+    lines = [f"Subject: {' '.join(str(message.get('Subject', '')).split())}"]
+    sent = getattr(message["Date"], "datetime", None)
+    if sent and from_harrow(sender_of(message)):
+        sent = sent.astimezone(ZoneInfo("Europe/London")) if sent.tzinfo else sent
+        lines += ["From: Harrow Planning", f"Date: {sent.day} {sent:%B %Y}"]
+    return "\n".join(lines)
+
+
+def notice_text(message):
+    """The words of a notice, including any email attached to it."""
+    plain, rich, attached, parts = [], [], [], [message]
+    while parts:
+        part = parts.pop(0)
+        kind = part.get_content_type()
+        if kind == "message/rfc822":
+            inner = part.get_content()
+            attached.append(f"{notice_header(inner)}\n\n{notice_text(inner)}")
+        elif part.is_multipart():
+            parts = part.get_payload() + parts
+        elif part.get_content_disposition() != "attachment":
+            if kind == "text/plain":
+                plain.append(part.get_content())
+            elif kind == "text/html":
+                rich.append(read_html(part.get_content())[0])
+    return "\n\n".join((plain or rich) + attached).replace("\xa0", " ").strip()
+
+
+def planning_api(path, payload=None):
+    token = os.environ.get("PLANNING_TOKEN", "").strip()
+    if not token:
+        raise RetryLater("the PLANNING_TOKEN secret is not set")
+    command = ["gh", "api", f"repos/{PLANNING_REPO}/{path}"]
+    if payload:
+        command += ["--input", "-"]
+    result = subprocess.run(
+        command,
+        input=json.dumps(payload) if payload else None,
+        env={**os.environ, "GH_TOKEN": token},
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode:
+        status = re.search(r"HTTP \d+", result.stderr)  # the rest might quote the email
+        raise RetryLater(
+            f"could not write to planning-watch ({status[0] if status else 'gh failed'}); "
+            "check the PLANNING_TOKEN secret"
+        )
+    return json.loads(result.stdout)
+
+
+def pass_on(message):
+    """Post the notice on planning-watch's inbox issue, where its reply workflow picks it up."""
+    issues = planning_api("issues?labels=inbox&state=open")
+    if not issues:
+        raise RetryLater("planning-watch has no open inbox issue")
+    # The header comes first, so that nothing in an email can be read as a reply command.
+    body = f"{notice_header(message)}\n\n{notice_text(message)}"[:MAX_TEXT]
+    planning_api(f"issues/{issues[0]['number']}/comments", {"body": no_mentions(body)})
+
+
+def planning(message, sender, senders, server):
+    extra = set(re.split(r"[\s,;]+", os.environ.get("PLANNING_SENDERS", "").lower())) - {""}
+    allowed = from_harrow(sender) or sender in senders | extra
+    if not (sender and allowed and authenticated(message, sender, server)):
+        # Fails the run, so that someone hears about a notice that has gone astray.
+        raise CommandError("the sender of a planning email could not be verified")
+    if str(message.get("Auto-Submitted", "no")).lower().startswith("auto-replied"):
+        return "Rejected", "it is an automatic reply"
+    pass_on(message)
+    return "Planning", "passed to planning-watch"
+
+
 # The mailbox
 
 
@@ -412,6 +505,8 @@ def handle(raw, senders, server):
     """Process one email and return the mailbox folder it belongs in, and why."""
     message = email.message_from_bytes(raw, policy=policy.default)
     sender = sender_of(message)
+    if PLANNING_SUBJECT.search(str(message.get("Subject", ""))):
+        return planning(message, sender, senders, server)
     if sender not in senders:
         return "Rejected", "the sender is not on the list"
     if not authenticated(message, sender, server):
@@ -453,7 +548,7 @@ def collect(mailbox):
     server = os.environ.get("BLOG_AUTH_SERVER") or "mx.google.com"
     if not senders:
         raise CommandError("BLOG_SENDERS is empty")
-    for folder in ("Processed", "Rejected", "Failed"):
+    for folder in ("Processed", "Rejected", "Failed", "Planning"):
         mailbox.create(folder)  # answers NO if it already exists
 
     drafts, failed = 0, 0
@@ -466,6 +561,10 @@ def collect(mailbox):
             if status != "OK":
                 raise CommandError("could not fetch the email")
             folder, reason = handle(data[0][1], senders, server)
+        except RetryLater as error:
+            failed += 1
+            print(f"Email {number}: left in the inbox to try again: {error}", flush=True)
+            continue
         except CommandError as error:
             folder, reason = "Failed", str(error)
         except Exception as error:  # the message may quote the email, so log only its type
