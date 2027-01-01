@@ -35,10 +35,16 @@
   --green: #214f38;
   --deep-green: #153a2a;
   --accent: #b68243;
-  --muted: #627068;
-  --pale: #f3f5ef;
+  --muted: #56645c;
+  --pale: #f8f9f5;
   --line: #dde4db;
   --white: #fff;
+  /* Card tints, taken from Stanmore's surroundings */
+  --leaf: #e9f1e5;
+  --sky: #e5eff3;
+  --stone: #f5eee0;
+  --heather: #eee9f2;
+  --brick: #f6e8e1;
 }
 
 * { box-sizing: border-box; }
@@ -84,8 +90,14 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
 .text-link { font-weight: 700; text-decoration: none; }
 .text-link:hover { text-decoration: underline; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.post-card { display: flex; flex-direction: column; background: white; border: 1px solid var(--line); border-radius: .25rem; overflow: hidden; }
-.post-card-image img { width: 100%; height: 190px; object-fit: cover; }
+.post-card, .feature, .team-member, .membership, .download-list article, .flag-card, .green-space-card, .councillors article { border-radius: 1rem; background: var(--tint, var(--leaf)); }
+:is(.cards, .feature-grid, .team-grid, .membership-grid, .download-list, .flag-cards, .green-space-cards) > :nth-child(5n+2) { --tint: var(--sky); }
+:is(.cards, .feature-grid, .team-grid, .membership-grid, .download-list, .flag-cards, .green-space-cards) > :nth-child(5n+3) { --tint: var(--stone); }
+:is(.cards, .feature-grid, .team-grid, .membership-grid, .download-list, .flag-cards, .green-space-cards) > :nth-child(5n+4) { --tint: var(--heather); }
+:is(.cards, .feature-grid, .team-grid, .membership-grid, .download-list, .flag-cards, .green-space-cards) > :nth-child(5n) { --tint: var(--brick); }
+.post-card { display: flex; flex-direction: column; }
+.post-card-image { display: block; padding: 1.5rem 1.5rem 0; }
+.post-card-image img { width: 100%; height: 190px; object-fit: cover; border-radius: .2rem; }
 .post-card-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 1.5rem; }
 .post-card h3 { font-size: 1.4rem; }
 .post-card h3 a { text-decoration: none; color: var(--ink); }
@@ -93,18 +105,20 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
 .post-card-body > p:not(.eyebrow) { color: var(--muted); font-size: .95rem; }
 .post-card .text-link { margin-top: auto; padding-top: .5rem; font-size: .9rem; }
 .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
-.feature img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 1.5rem; border-radius: .25rem; }
+.feature { padding: 1.5rem; }
+.feature img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 1.5rem; border-radius: .2rem; }
+.feature p:last-child { margin-bottom: 0; }
 .feature p { color: var(--muted); }
 .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
-.team-member { display: flex; gap: 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.team-member { display: flex; gap: 1.5rem; padding: 1.5rem; }
 .team-member img { flex: 0 0 120px; width: 120px; height: 140px; object-fit: cover; border-radius: .2rem; }
 .team-member h3 { margin-bottom: .25rem; }
 .team-member p { color: var(--muted); }
 .team-member p:last-child { margin-bottom: 0; }
 .team-member .role { color: var(--green); font-weight: 700; }
 .membership-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
-.membership { display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem 0 0; border-top: 2px solid var(--green); }
-.membership.featured { border-top-color: var(--accent); }
+.membership { display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+.membership.featured { box-shadow: inset 0 0 0 2px var(--accent); }
 .membership h3 { font-size: 1.65rem; }
 .membership .price { color: var(--green); font: 700 2.4rem "Source Serif 4", Georgia, serif; }
 .membership .price small { display: block; margin-top: .35rem; color: var(--muted); font: .9rem "Source Sans 3", system-ui, sans-serif; }
@@ -120,16 +134,13 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
 .content-section:last-child { margin-bottom: 0; }
 #flag-days { margin-bottom: 1.5rem; }
 .flag-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
-.flag-card { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; border: 1px solid var(--line); background: var(--pale); }
+.flag-card { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; }
 .flag-card img { width: min(100%, 240px); max-height: 160px; object-fit: contain; object-position: left center; }
 .flag-card h3 { margin-bottom: .35rem; }
 .flag-card p { margin-bottom: .6rem; }
 .flag-card .flag-credit { margin-bottom: 0; color: var(--muted); font-size: .8rem; }
 .green-space-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-.green-space-card { overflow: hidden; border-radius: 1rem; background: #e9f1e5; }
-.green-space-card:nth-child(2) { background: #e9f1ef; }
-.green-space-card:nth-child(3) { background: #f5eee2; }
-.green-space-card:nth-child(4) { background: #edf0e3; }
+.green-space-card { overflow: hidden; }
 .green-space-card img { width: 50%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: 1.5rem 1.5rem 0; border-radius: .2rem; }
 .green-space-card-body { padding: 1.5rem; }
 .green-space-card h3 { margin-bottom: .6rem; }
@@ -138,12 +149,12 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
 .prose h3 { margin-top: 2rem; }
 .embed { display: block; width: 100%; max-width: 100%; border: 1px solid var(--line); border-radius: .25rem; background: var(--pale); }
 .councillors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
-.councillors article { padding: 1.25rem; border-radius: 1rem; background: #f6e8e1; }
+.councillors article { --tint: var(--brick); padding: 1.25rem; }
 .councillors img { width: min(100%, 120px); height: 150px; object-fit: cover; object-position: center top; border-radius: .2rem; margin-bottom: 1rem; }
 .councillors h3 { font-size: 1.15rem; }
 .councillors p { margin-bottom: 0; font-size: .9rem; }
 .download-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-.download-list article { padding: 2rem; background: var(--pale); border: 1px solid var(--line); }
+.download-list article { padding: 2rem; }
 .download-list h2 { font-size: 1.6rem; }
 .post-heading { background: var(--pale); }
 .post-cover { width: 100%; height: clamp(240px, 35vw, 440px); object-fit: cover; }
