@@ -74,11 +74,23 @@ class Drafts(unittest.TestCase):
         text, images, unused = blog_inbox.read_draft(message)
 
         self.assertEqual("Litter pick on Saturday", text)
-        self.assertEqual([".pdf"], unused)
+        self.assertEqual(["small picture (taken to be a logo)", ".pdf"], unused)
         self.assertEqual(1, len(images))
         with Image.open(io.BytesIO(images[0])) as image:
             self.assertEqual((1600, 800), image.size)
             self.assertFalse(image.getexif())
+
+    def test_small_photos_pasted_into_an_iphone_email_are_kept(self):
+        message = mail()
+        message.add_alternative('<p>Hi</p><img src="https://example.org/a.jpg">', subtype="html")
+        message.get_payload()[1].add_related(
+            photo((320, 240)), "image", "jpeg", disposition="inline", filename="image0.jpeg"
+        )
+
+        _, images, unused = blog_inbox.read_draft(message)
+
+        self.assertEqual(1, len(images))
+        self.assertEqual(["linked picture (not downloaded)"], unused)
 
     def test_post_cannot_carry_markup_and_only_photos_become_the_cover(self):
         result = {
