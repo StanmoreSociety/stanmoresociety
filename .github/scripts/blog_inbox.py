@@ -119,7 +119,8 @@ def prepare_image(data):
     except ImportError:
         pass
     with Image.open(io.BytesIO(data)) as source:
-        if max(source.size) < 400:
+        # Icons and banner logos, but not a phone's "small" (320 x 240) photo.
+        if max(source.size) < 400 and min(source.size) < 200:
             return None
         profile = source.info.get("icc_profile") if source.mode in ("RGB", "RGBA") else None
         upright = ImageOps.exif_transpose(source).convert("RGBA")
@@ -146,14 +147,19 @@ def read_draft(message):
             except Exception:  # one unreadable picture must not lose the draft
                 unused.append(f"{suffix or kind} (unreadable)")
                 continue
-            if image and image not in images:
+            if image is None:
+                unused.append("small picture (taken to be a logo)")
+            elif image not in images:
                 images.append(image)
         elif suffix == ".docx":
             documents.append(docx_text(part.get_payload(decode=True)))
         elif kind == "text/plain":
             (documents if attached else plain).append(part.get_content())
         elif kind == "text/html" and not attached:
-            rich.append(html_text(part.get_content()))
+            source = part.get_content()
+            if re.search(r"<img\b[^>]*\bsrc\s*=\s*[\"']?https?:", source, re.I):
+                unused.append("linked picture (not downloaded)")
+            rich.append(html_text(source))
         else:
             unused.append(suffix or kind)
     unused += ["image (over the limit)"] * max(0, len(images) - MAX_IMAGES)
