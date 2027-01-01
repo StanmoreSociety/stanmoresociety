@@ -64,8 +64,8 @@ p { margin: 0 0 1em; }
 .skip-link:focus { top: 1rem; }
 .site-header { background: white; border-bottom: 1px solid var(--line); }
 .header-inner { width: min(100% - 3rem, 1380px); margin: auto; min-height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.brand { flex: 0 0 200px; }
-.brand img { width: 200px; height: auto; }
+.brand { flex: 0 0 240px; }
+.brand img { width: 240px; height: auto; }
 nav { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: .6rem 1.25rem; }
 nav a { font-size: .86rem; font-weight: 650; color: var(--ink); text-decoration: none; }
 nav .nav-join { color: white; background: var(--green); padding: .65rem 1.1rem; border-radius: .2rem; }
