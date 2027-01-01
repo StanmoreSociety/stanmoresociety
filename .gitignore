@@ -2,4 +2,6 @@
 .jekyll-cache/
 .sass-cache/
 _site/
+_preview/
+__pycache__/
 vendor/bundle/
