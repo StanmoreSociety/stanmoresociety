@@ -80,17 +80,30 @@ class Drafts(unittest.TestCase):
             self.assertEqual((1600, 800), image.size)
             self.assertFalse(image.getexif())
 
-    def test_small_photos_pasted_into_an_iphone_email_are_kept(self):
+    def test_small_photos_and_linked_pictures_are_kept_but_banners_are_not(self):
         message = mail()
-        message.add_alternative('<p>Hi</p><img src="https://example.org/a.jpg">', subtype="html")
+        message.add_alternative(
+            '<p>Hi</p><img src="http://example.org/poster.jpg"><img src="https://example.org/top.jpg">',
+            subtype="html",
+        )
         message.get_payload()[1].add_related(
             photo((320, 240)), "image", "jpeg", disposition="inline", filename="image0.jpeg"
         )
+        pages = {
+            "https://example.org/poster.jpg": photo((600, 800)),
+            "https://example.org/top.jpg": photo((600, 100)),
+        }
 
-        _, images, unused = blog_inbox.read_draft(message)
+        with mock.patch.object(blog_inbox, "download", pages.__getitem__):
+            _, images, unused = blog_inbox.read_draft(message)
 
-        self.assertEqual(1, len(images))
-        self.assertEqual(["linked picture (not downloaded)"], unused)
+        self.assertEqual(2, len(images))
+        self.assertEqual(["small linked pictures (taken to be logos or banners)"], unused)
+
+    def test_emails_cannot_make_downloads_from_private_addresses(self):
+        for url in ("http://example.org/a", "https://127.0.0.1/a", "https://169.254.169.254/a"):
+            with self.assertRaises(ValueError):
+                blog_inbox.public_address(url)
 
     def test_post_cannot_carry_markup_and_only_photos_become_the_cover(self):
         result = {

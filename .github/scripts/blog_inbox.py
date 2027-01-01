@@ -11,14 +11,18 @@ import hashlib
 import html.parser
 import imaplib
 import io
+import ipaddress
 import json
 import os
 import pathlib
 import re
+import socket
 import subprocess
 import sys
 import tempfile
 import unicodedata
+import urllib.parse
+import urllib.request
 import zipfile
 from email import policy
 from email.utils import getaddresses
@@ -31,6 +35,8 @@ CATEGORIES = ("events", "frontpage")
 IMAGE_TYPES = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".heic", ".heif", ".bmp", ".tif", ".tiff")
 MAX_DRAFTS = 5  # per run, to limit AI spend
 MAX_IMAGES = 6
+MAX_LINKS = 20
+MAX_DOWNLOAD = 15_000_000
 MAX_TEXT = 20000
 OPENED = "pull request opened"
 NOTHING = "the AI did not find anything to publish"
@@ -76,16 +82,22 @@ def authenticated(message, sender, server):
     return False
 
 
-class _Text(html.parser.HTMLParser):
+class _Page(html.parser.HTMLParser):
+    """The text of an HTML email and the addresses of the pictures it links to."""
+
     def __init__(self):
         super().__init__()
-        self.parts, self.hidden = [], 0
+        self.parts, self.hidden, self.links = [], 0, []
 
     def handle_starttag(self, tag, attrs):
         if tag in ("script", "style", "title"):
             self.hidden += 1
         elif tag in ("br", "p", "div", "li", "tr"):
             self.parts.append("\n")
+        elif tag == "img":
+            address = (dict(attrs).get("src") or "").strip()
+            if address.lower().startswith(("http://", "https://")):
+                self.links.append("https://" + address.split("://", 1)[1])
 
     def handle_endtag(self, tag):
         if tag in ("script", "style", "title"):
@@ -96,10 +108,59 @@ class _Text(html.parser.HTMLParser):
             self.parts.append(data)
 
 
-def html_text(source):
-    parser = _Text()
-    parser.feed(source)
-    return "".join(parser.parts)
+def read_html(source):
+    page = _Page()
+    page.feed(source)
+    return "".join(page.parts), page.links
+
+
+def public_address(url):
+    """Refuse addresses that would let an email reach anything but the public web."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme != "https" or not parts.hostname:
+        raise ValueError("not an https address")
+    for found in socket.getaddrinfo(parts.hostname, parts.port or 443, type=socket.SOCK_STREAM):
+        if not ipaddress.ip_address(found[4][0]).is_global:
+            raise ValueError("not a public address")
+    return url
+
+
+class _PublicRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, response, code, message, headers, url):
+        public_address(url)
+        return super().redirect_request(request, response, code, message, headers, url)
+
+
+def download(url):
+    opener = urllib.request.build_opener(_PublicRedirects)
+    request = urllib.request.Request(
+        public_address(url), headers={"User-Agent": "Mozilla/5.0 (blog inbox)"}
+    )
+    with opener.open(request, timeout=20) as response:
+        data = response.read(MAX_DOWNLOAD + 1)
+    if len(data) > MAX_DOWNLOAD:
+        raise ValueError("too large")
+    return data
+
+
+def linked_images(links, images):
+    """Add the linked pictures to images and return notes about any left out."""
+    notes = []
+    for number, url in enumerate(dict.fromkeys(links)):
+        if number >= MAX_LINKS or len(images) >= MAX_IMAGES:
+            notes.append("linked pictures (over the limit)")
+            break
+        try:
+            # Stricter than for attachments, because emails link to banners and logos.
+            image = prepare_image(download(url), smallest=200)
+        except Exception:  # a dead link must not lose the draft
+            notes.append("linked picture (could not be used)")
+            continue
+        if image is None:
+            notes.append("small linked pictures (taken to be logos or banners)")
+        elif image not in images:
+            images.append(image)
+    return list(dict.fromkeys(notes))
 
 
 def docx_text(data):
@@ -108,7 +169,7 @@ def docx_text(data):
     return html.unescape(re.sub(r"<[^>]+>", "", xml.replace("</w:p>", "\n")))
 
 
-def prepare_image(data):
+def prepare_image(data, smallest=0):
     """Return a web-sized JPEG without location or other metadata, or None for logos and icons."""
     from PIL import Image, ImageOps
 
@@ -120,7 +181,7 @@ def prepare_image(data):
         pass
     with Image.open(io.BytesIO(data)) as source:
         # Icons and banner logos, but not a phone's "small" (320 x 240) photo.
-        if max(source.size) < 400 and min(source.size) < 200:
+        if min(source.size) < smallest or (max(source.size) < 400 and min(source.size) < 200):
             return None
         profile = source.info.get("icc_profile") if source.mode in ("RGB", "RGBA") else None
         upright = ImageOps.exif_transpose(source).convert("RGBA")
@@ -134,7 +195,7 @@ def prepare_image(data):
 
 def read_draft(message):
     """Return the text, the prepared images and the types of any attachments not used."""
-    plain, rich, documents, images, unused = [], [], [], [], []
+    plain, rich, documents, images, unused, links = [], [], [], [], [], []
     for part in message.walk():
         if part.is_multipart():
             continue
@@ -156,13 +217,13 @@ def read_draft(message):
         elif kind == "text/plain":
             (documents if attached else plain).append(part.get_content())
         elif kind == "text/html" and not attached:
-            source = part.get_content()
-            if re.search(r"<img\b[^>]*\bsrc\s*=\s*[\"']?https?:", source, re.I):
-                unused.append("linked picture (not downloaded)")
-            rich.append(html_text(source))
+            text, found = read_html(part.get_content())
+            rich.append(text)
+            links += found
         else:
             unused.append(suffix or kind)
     unused += ["image (over the limit)"] * max(0, len(images) - MAX_IMAGES)
+    unused += linked_images(links, images)
     text = "\n\n".join((plain or rich) + documents).strip()
     return text[:MAX_TEXT], images[:MAX_IMAGES], unused
 
