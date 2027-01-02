@@ -12,7 +12,7 @@ flowchart TB
     harrow["Harrow Council<br/>planning portal and case officers"]
     nexus["PlanNexus"]
 
-    subgraph addresses["Society email addresses"]
+    subgraph addresses["ImprovMX: Society email addresses"]
         blogmail["blog-posts@"]
         planmail["planning@"]
     end
@@ -50,7 +50,7 @@ flowchart TB
 
 **Harrow planning portal.** The council's official public record of planning applications, documents and decisions. Harrow also emails us about some applications, and its case officers receive our comments. We do not control it.
 
-**Society email addresses.** Two addresses on our own domain: **planning@stanmoresociety.org.uk** for Harrow's notifications, and **blog-posts@stanmoresociety.org.uk** for members' drafts. Both deliver to the Gmail inbox, so senders only need to know a Society address.
+**Society email addresses (ImprovMX).** ImprovMX is an email forwarding service. It provides two addresses on our own domain: **planning@stanmoresociety.org.uk** for Harrow's notifications, and **blog-posts@stanmoresociety.org.uk** for members' drafts. It passes mail for both to the Gmail inbox, so senders only need to know a Society address.
 
 **PlanNexus.** An outside service that gathers council planning data and offers it in a form software can read. We use it to find applications and download their documents. Our public planning page credits it: "Harrow data sourced via PlanNexus.io".
 
@@ -113,4 +113,4 @@ Every Monday an Issue also lists open applications Harrow has *not* emailed abou
 - **Privacy.** Assessments and draft letters are private. Anything emailed as a blog draft can be seen publicly *before* approval, so nothing confidential should be sent.
 - **Cost.** AI use is metered: roughly US$0.30 to $0.90 for a full assessment and about US$1.10 for a letter. PlanNexus access is a separate subscription.
 - **Dependency.** The system currently relies on one person to approve and send.
-- **Status.** The planning watch and blog-by-email are running. Still to do: set up planning@ and blog-posts@ (until then, emails go to the Gmail inbox directly or are forwarded by hand), and have the new website, now at <https://stanmoresociety.github.io/stanmoresociety/>, replace www.stanmoresociety.org.uk.
+- **Status.** The planning watch and blog-by-email are running. Still to do: set up planning@ and blog-posts@ in ImprovMX (until then, emails go to the Gmail inbox directly or are forwarded by hand), and have the new website, now at <https://stanmoresociety.github.io/stanmoresociety/>, replace www.stanmoresociety.org.uk.
