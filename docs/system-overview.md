@@ -30,7 +30,8 @@ flowchart TB
         pages["Pages<br/>(website hosting)"]
     end
 
-    me(["Approver<br/>email and browser"])
+    planner(["Planning approver<br/>email"])
+    editor(["Website approver<br/>browser"])
     public(["Public"])
 
     harrow -->|"1. Public records"| nexus
@@ -39,13 +40,13 @@ flowchart TB
     planmail -->|"4. Delivered"| gmail
     gmail -->|"5. Collected"| actions
     actions -->|"6. Assessments and letters"| planning
-    planning -->|"7. Emails"| me
-    me -->|"8. Replies"| planning
-    me -->|"9. Comment letter"| officers
+    planning -->|"7. Emails"| planner
+    planner -->|"8. Replies"| planning
+    planner -->|"9. Comment letter"| officers
     committee -->|"10. Drafts and photos"| blogmail
     blogmail -->|"11. Delivered"| gmail
     actions -->|"12. Proposes"| proposed
-    me -->|"13. Reviews and approves"| proposed
+    editor -->|"13. Reviews and approves"| proposed
     proposed -->|"14. Accepted"| content
     content -->|"15. Publishes"| pages
     planning -->|"16. Open applications table"| pages
@@ -76,7 +77,9 @@ flowchart TB
 
 **Proposed changes.** Changes to the website that are waiting for approval. GitHub calls each one a *pull request*.
 
-**Approver (email client and browser).** The human decision-maker: reads assessments, chooses our response, sends letters and approves what goes on the website. No special software is needed. *Currently this is Peter Ward.*
+**Planning approver (email client).** Reads assessments, chooses our response and sends letters to Harrow. *Currently this is Peter Ward.*
+
+**Website approver (browser).** Decides what goes on the website. *Currently this is also Peter Ward.* Neither role needs any special software.
 
 **Committee members and the public.** Members can contribute news by email. The public read the website.
 
@@ -98,11 +101,11 @@ The numbers match the diagram.
 
 **6. Assessment.** Copilot reviews the application's documents against planning policy and files an assessment as an Issue.
 
-**7. Email to the Approver.** GitHub emails the assessment, and later any answer or draft letter.
+**7. Email to the planning approver.** GitHub emails the assessment, and later any answer or draft letter.
 
-**8. Reply.** The Approver answers by email: *object*, *support*, *neutral*, *skip*, *full review* or a question. For *object*, *support* or *neutral*, a letter is drafted and sent back.
+**8. Reply.** The planning approver answers by email: *object*, *support*, *neutral*, *skip*, *full review* or a question. For *object*, *support* or *neutral*, a letter is drafted and sent back.
 
-**9. Comment.** The Approver checks the letter and sends it to the case officer from their own email, then replies *submitted* to record it. **Nothing is sent to Harrow automatically.**
+**9. Comment.** The planning approver checks the letter and sends it to the case officer from their own email, then replies *submitted* to record it. **Nothing is sent to Harrow automatically.**
 
 Every Monday an Issue also lists open applications Harrow has *not* emailed about, so any can be picked up. On the 1st of each month another summarises the previous month's applications and responses, ready for committee minutes.
 
@@ -114,7 +117,7 @@ Every Monday an Issue also lists open applications Harrow has *not* emailed abou
 
 **12. Proposals.** The post is put forward as a proposed change, which is not yet on the website.
 
-**13. Approval.** The Approver reviews each proposal in a browser, then accepts or discards it. Other website changes can be made here too.
+**13. Approval.** The website approver reviews each proposal in a browser, then accepts or discards it. Other website changes can be made here too.
 
 **14. Acceptance.** An accepted proposal becomes part of the website content.
 
@@ -129,5 +132,5 @@ Every Monday an Issue also lists open applications Harrow has *not* emailed abou
 - **Control.** AI drafts; a person approves every publication and every letter.
 - **Privacy.** Assessments and draft letters are private. Anything emailed as a blog draft can be seen publicly *before* approval, so nothing confidential should be sent.
 - **Cost.** AI use is metered: roughly US$0.30 to $0.90 for a full assessment and about US$1.10 for a letter. PlanNexus access is a separate subscription.
-- **Dependency.** The system currently relies on one person to approve and send.
+- **Dependency.** The two approver roles can be held by different people, but one person currently holds both.
 - **Status.** The planning watch and blog-by-email are running. Still to do: set up planning@ and blog-posts@ in ImprovMX (until then, emails go to the Gmail inbox directly or are forwarded by hand), and have the new website, now at <https://stanmoresociety.github.io/stanmoresociety/>, replace www.stanmoresociety.org.uk.
