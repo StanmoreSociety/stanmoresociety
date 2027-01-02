@@ -1,0 +1,55 @@
+{
+ "updated": "2027-01-02",
+ "applications": [
+  {
+   "reference": "PL/3363/26",
+   "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234913",
+   "address": "ACREFIELD, 43 Glanleam Road, Stanmore, Harrow, HA7 4NW",
+   "status": "Pending consideration",
+   "comments_by": "2027-01-14",
+   "estimated": false,
+   "decision": null,
+   "decision_date": null
+  },
+  {
+   "reference": "PL/3277/26",
+   "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234900",
+   "address": "KESTREL GROVE COTTAGE Hive Road, Stanmore, Bushey, Harrow, WD23 1JQ",
+   "status": "Pending consideration",
+   "comments_by": "2027-01-12",
+   "estimated": false,
+   "decision": null,
+   "decision_date": null
+  },
+  {
+   "reference": "PL/3328/26",
+   "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234897",
+   "address": "39 Dennis Lane, Stanmore, Harrow, HA7 4JS",
+   "status": "Pending consideration",
+   "comments_by": "2027-01-11",
+   "estimated": true,
+   "decision": null,
+   "decision_date": null
+  },
+  {
+   "reference": "PL/2968/26",
+   "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234825",
+   "address": "HARROW RUGBY FOOTBALL CLUB Warren Lane, Stanmore, Harrow, HA7 4LF",
+   "status": "Pending consideration",
+   "comments_by": "2026-12-30",
+   "estimated": false,
+   "decision": null,
+   "decision_date": null
+  },
+  {
+   "reference": "PL/3186/26",
+   "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234805",
+   "address": "36 Felbridge Avenue, Belmont, Stanmore, Harrow, HA7 2BH",
+   "status": "Pending consideration",
+   "comments_by": "2026-12-28",
+   "estimated": true,
+   "decision": null,
+   "decision_date": null
+  }
+ ]
+}
