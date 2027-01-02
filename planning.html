@@ -7,8 +7,38 @@ description: Planning applications in HA7, protecting Stanmore's Green Belt and 
 ---
 <section class="content-section">
   <h2>Planning applications in HA7</h2>
-  <img class="section-image" src="{{ '/assets/images/refurbishment.webp' | relative_url }}" alt="A room under repair, filled with scaffolding props and red-and-white tape" loading="lazy" width="1024" height="768">
-  <p>Undergoing refurbishment, come back soon.</p>
+  {% assign planning = site.data.planning %}
+  {% if planning.applications.size > 0 %}
+  <p>Applications in HA7 that are open for comment, those closing soonest first. Certificates of lawful development and prior approvals are not listed. Select a reference to read the documents or comment on Harrow's planning website.</p>
+  <table class="planning-table">
+    <thead>
+      <tr><th scope="col">Reference</th><th scope="col">Address</th><th scope="col">Status</th><th scope="col">Comments by</th></tr>
+    </thead>
+    <tbody>
+      {% for item in planning.applications %}
+      <tr data-comments-by="{{ item.comments_by | escape }}">
+        <th scope="row">{% if item.url %}<a href="{{ item.url | escape }}">{{ item.reference | escape }}</a>{% else %}{{ item.reference | escape }}{% endif %}</th>
+        <td data-label="Address">{{ item.address | escape }}{% if item.summary %}<span class="planning-summary">{{ item.summary | escape }}</span>{% endif %}</td>
+        <td data-label="Status">{{ item.status | escape }}</td>
+        <td data-label="Comments by">{{ item.comments_by | date: "%-d %b %Y" }}{% if item.estimated %} <small>(estimated)</small>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <script>
+    // The site is only rebuilt when a pull request is merged, so hide dates that have passed since.
+    (function () {
+      var today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/London" });
+      document.querySelectorAll("[data-comments-by]").forEach(function (row) {
+        row.hidden = row.dataset.commentsBy < today;
+      });
+    })();
+  </script>
+  <p class="table-note">Last updated {{ planning.updated | date: "%-d %B %Y" }}. Dates marked “estimated” are our own, 21 days from when Harrow received or validated the application: check Harrow's website.</p>
+  {% else %}
+  <p>No applications are open for comment at present.</p>
+  {% endif %}
+  <p class="table-note">Harrow data sourced via <a href="https://plannexus.io">PlanNexus.io</a>.</p>
 </section>
 <section class="content-section">
   <h2>Protecting Our Green Spaces</h2>

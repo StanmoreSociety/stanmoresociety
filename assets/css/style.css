@@ -137,6 +137,15 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
 .content-section:last-child { margin-bottom: 0; }
 .section-image { width: 100%; max-width: 48rem; height: auto; margin-bottom: 1rem; border-radius: .2rem; }
 #flag-days { margin-bottom: 1.5rem; }
+.planning-table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; line-height: 1.35; }
+.planning-table th, .planning-table td { padding: .75rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.planning-table thead th { background: var(--leaf); color: var(--deep-green); font-size: .86rem; font-weight: 700; border-bottom: 2px solid var(--green); }
+.planning-table tbody tr:nth-child(even) { background: var(--pale); }
+.planning-table tbody th { white-space: nowrap; }
+.planning-table small { color: var(--muted); white-space: nowrap; }
+.planning-summary { display: block; margin-top: .25rem; color: var(--muted); font-size: .9rem; }
+.planning-table tr[hidden] { display: none; }
+.table-note { color: var(--muted); font-size: .9rem; }
 .flag-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
 .flag-card { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; }
 .flag-card img { width: min(100%, 240px); max-height: 160px; object-fit: contain; object-position: left center; }
@@ -189,6 +198,12 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
   .section-heading { align-items: start; flex-direction: column; }
   .councillors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-inner { flex-direction: column; }
+  /* Each application becomes a tinted card */
+  .planning-table, .planning-table tbody, .planning-table tr, .planning-table th, .planning-table td { display: block; }
+  .planning-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .planning-table tbody tr, .planning-table tbody tr:nth-child(even) { margin-bottom: 1rem; padding: .75rem 0; border-radius: 1rem; background: var(--leaf); }
+  .planning-table tbody th, .planning-table td { padding: .2rem 1rem; border: 0; }
+  .planning-table td::before { content: attr(data-label) ": "; color: var(--muted); font-weight: 700; }
 }
 @media (max-width: 380px) {
   .team-member { flex-direction: column; }

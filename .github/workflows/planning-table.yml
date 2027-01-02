@@ -1,0 +1,58 @@
+name: Planning table
+
+on:
+  schedule:
+    - cron: '47 8 * * *' # after planning-watch's daily poll
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: planning-table
+
+jobs:
+  refresh:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    environment:
+      name: blog-inbox # holds PLANNING_TOKEN
+      deployment: false
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: StanmoreSociety/planning-watch
+          token: ${{ secrets.PLANNING_TOKEN }}
+          path: planning-watch
+          sparse-checkout: data
+          persist-credentials: false
+      - name: Update the table
+        run: python3 .github/scripts/planning_table.py planning-watch
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: planning/table
+          FILE: _data/planning.json
+        run: |
+          open=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if git diff --quiet -- "$FILE"; then
+            if [ -n "$open" ]; then gh pr close "$open" --delete-branch --comment "The published table is up to date."; fi
+            exit 0
+          fi
+          rows() { jq -cS .applications "$@"; }
+          if [ -n "$open" ]; then
+            git fetch --quiet --depth=1 origin "$BRANCH"
+            if [ "$(git show FETCH_HEAD:"$FILE" | rows)" = "$(rows "$FILE")" ]; then exit 0; fi
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout --quiet -B "$BRANCH"
+          git commit --quiet -m 'Update the planning applications table' -- "$FILE"
+          git push --quiet --force origin "$BRANCH"
+          if [ -z "$open" ]; then
+            gh pr create --base main --head "$BRANCH" --title 'Update the planning applications table' \
+              --body 'Daily refresh of the table on the Planning page from planning-watch. Merging publishes it.'
+          fi

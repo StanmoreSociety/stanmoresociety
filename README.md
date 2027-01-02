@@ -38,6 +38,14 @@ Changes pushed to `main` are automatically built and published to GitHub Pages b
 
 The flag calendar checks can be run with `node --test test/flag-days.test.js`.
 
+## Planning applications table
+
+The first section of the Planning page is built from `_data/planning.json`. Every day `.github/workflows/planning-table.yml` reads the private [planning-watch](https://github.com/StanmoreSociety/planning-watch) repository and, if the table has changed, opens (or updates) a pull request from `planning/table`. Merging it publishes the table.
+
+It lists the applications recorded in planning-watch that are valid, undecided and still open for comment, whether or not they have been assessed. Certificates of lawful development and prior approval applications are left out. Only the reference, Harrow link, address, one-sentence summary of the work, status and comment date are copied, never stances or drafts. Do not edit the data file by hand. The page attributes the data to PlanNexus.io: keep that line.
+
+To set up, give the `PLANNING_TOKEN` token (below) **Contents: read-only** on `planning-watch` as well. The workflow uses that secret from the `blog-inbox` environment.
+
 ## Blog by email
 
 Committee members can email a rough draft, a photo or a poster to the blog mailbox. Every so often, `.github/workflows/blog-inbox.yml` collects new mail, has Copilot write a short post and opens a pull request. Merging it publishes the post; closing it discards it.
