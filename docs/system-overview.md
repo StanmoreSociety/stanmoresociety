@@ -68,7 +68,7 @@ flowchart TB
 **GitHub.** The online service that stores and runs everything else:
 
 - **Repos** (repositories) hold files and their full history. We have two: website content and planning data.
-- **Actions** runs our programs on a timetable or when something arrives. Where drafting or assessment is needed, it uses **Copilot**, GitHub's AI service, which is charged by use.
+- **Actions** runs our programs on a timetable or when something arrives. Where drafting or assessment is needed, it uses **Copilot**, GitHub's AI service, which is charged by use. Before acting on any incoming email, it checks the sender against an approved list (a whitelist) and checks that the address is genuine. Harrow's planning notices are accepted from any harrow.gov.uk address.
 - **Pages** serves the new website to the public. The site draws on both repositories.
 
 **Website content (public).** The website's pages, news posts, photographs and documents.
@@ -129,7 +129,7 @@ Every Monday an Issue also lists open applications Harrow has *not* emailed abou
 
 ## Points the committee may ask about
 
-- **Control.** AI drafts; a person approves every publication and every letter.
+- **Control.** AI drafts; a person approves every publication and every letter. Incoming email is acted on only if it comes from an approved sender (or, for planning notices, Harrow) and the address is verified; anything else is set aside.
 - **Privacy.** Assessments and draft letters are private. Anything emailed as a blog draft can be seen publicly *before* approval, so nothing confidential should be sent.
 - **Cost.** AI use is metered: roughly US$0.30 to $0.90 for a full assessment and about US$1.10 for a letter. PlanNexus access is a separate subscription.
 - **Dependency.** The two approver roles can be held by different people, but one person currently holds both.
