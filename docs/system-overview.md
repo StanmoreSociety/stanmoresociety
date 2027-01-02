@@ -1,0 +1,103 @@
+# The Stanmore Society: how our website and planning watch work
+
+*Overview for the committee, January 2027*
+
+The system does two jobs: it **watches planning applications** in HA7 and helps us respond to them, and it **runs a new website** that committee members can contribute to by email. Software does the collecting and drafting; a person decides what is published or sent to Harrow.
+
+```mermaid
+flowchart TB
+    committee(["Committee members"])
+    harrow["Harrow Council<br/>planning portal and case officers"]
+    nexus["PlanNexus"]
+    gmail["Gmail inbox"]
+
+    subgraph github["GitHub"]
+        actions["Actions<br/>(automation, with Copilot AI)"]
+        issues["Issues<br/>(private discussion threads)"]
+        repos["Repos<br/>(website: public, planning: private)"]
+        pages["Pages<br/>(website hosting)"]
+    end
+
+    me(["Peter<br/>email and browser"])
+    public(["Public"])
+
+    harrow -->|"1. Public records"| nexus
+    nexus -->|"2. Daily check and documents"| actions
+    harrow -->|"3. Notification email"| me
+    me -->|"4. Forwards it"| gmail
+    gmail -->|"5. Collected"| actions
+    actions -->|"6. Assessments and letters"| issues
+    issues -->|"7. Emails"| me
+    me -->|"8. Replies"| issues
+    me -->|"9. Comment letter"| harrow
+    committee -->|"10. Drafts and photos"| gmail
+    actions -->|"11. Records and proposed changes"| repos
+    me -->|"12. Reviews and approves"| repos
+    repos -->|"13. Publishes"| pages
+    pages -->|"14. Read"| public
+```
+
+## Who and what is involved
+
+**Harrow planning portal.** The council's official public record of planning applications, documents and decisions. Harrow also emails us about some applications, and its case officers receive our comments. We do not control it.
+
+**PlanNexus.** An outside service that gathers council planning data and offers it in a form software can read. We use it to find applications and download their documents. Our public planning page credits it: "Harrow data sourced via PlanNexus.io".
+
+**Gmail inbox.** A dedicated mailbox that receives blog drafts and forwarded Harrow emails. A small Google script checks it every 15 minutes and wakes the automation when mail is waiting.
+
+**GitHub.** The online service that stores and runs everything else:
+
+- **Repos** (repositories) hold files and their full history. The website repository is *public*. The planning repository is *private*, because it holds our assessments and draft letters.
+- **Actions** runs our programs on a timetable or when something arrives. Where drafting or assessment is needed, it uses **Copilot**, GitHub's AI service, which is charged by use.
+- **Issues** are discussion threads. Each assessed application has its own, keeping the assessment, our response and any letter together. We can take part entirely by email.
+- **Pages** serves the new website to the public.
+
+**Peter (email client and browser).** The human decision-maker: reads assessments, chooses our response, sends letters and approves what goes on the website. No special software is needed.
+
+**Committee members and the public.** Members can contribute news by email. The public read the website.
+
+## The flows
+
+The numbers match the diagram.
+
+### Planning
+
+**1. Public records.** PlanNexus collects Harrow's planning records. There can be a delay before an application appears.
+
+**2. Daily check.** Early each morning, Actions asks PlanNexus what is new or changed in HA7 and records it. This step uses no AI. Documents are downloaded when an application is to be assessed.
+
+**3. Notification.** Harrow emails us about an application.
+
+**4. Forwarding.** That email is forwarded to the Gmail inbox.
+
+**5. Collection.** Actions reads the mail and passes Harrow's notice to the planning system, which notes the comment date and case officer and, if comments are still open, starts an assessment.
+
+**6. Assessment.** Copilot reviews the application's documents against planning policy and files an assessment as an Issue.
+
+**7. Email to Peter.** GitHub emails the assessment, and later any answer or draft letter.
+
+**8. Reply.** Peter answers by email: *object*, *support*, *neutral*, *skip*, *full review* or a question. For *object*, *support* or *neutral*, a letter is drafted and sent back to him.
+
+**9. Comment.** Peter checks the letter and sends it to the case officer from his own email, then replies *submitted* to record it. **Nothing is sent to Harrow automatically.**
+
+Every Monday an Issue also lists open applications Harrow has *not* emailed about, so any can be picked up. On the 1st of each month another summarises the previous month's applications and responses, ready for committee minutes.
+
+### Website and blog
+
+**10. Contributions.** A listed committee member emails a rough draft, photo or poster to the Gmail inbox. It is collected as in flow 5, and Copilot turns it into a short post.
+
+**11. Proposals.** The post is offered as a *pull request*: a proposed change that is not yet on the website. Updates to the website's table of open planning applications are proposed the same way, checked daily.
+
+**12. Approval.** Peter reviews each proposal in his browser, then merges (accepts) or closes (discards) it. He can make other website changes here too.
+
+**13. Publishing.** Merging makes Actions rebuild the website and release it through Pages.
+
+**14. Reading.** The public visit the website, where the planning table links each application back to Harrow's portal.
+
+## Points the committee may ask about
+
+- **Control.** AI drafts; a person approves every publication and every letter.
+- **Privacy.** Assessments and draft letters are private. Anything emailed as a blog draft can be seen publicly *before* approval, so nothing confidential should be sent.
+- **Cost.** AI use is metered: roughly US$0.30 to $0.90 for a full assessment and about US$1.10 for a letter. PlanNexus access is a separate subscription.
+- **Dependency.** The system currently relies on one person to approve and send.
+- **Status.** The new website is at <https://stanmoresociety.github.io/stanmoresociety/>. It has not yet replaced www.stanmoresociety.org.uk.
