@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Cuppa with a Copper
+title: "Cuppa with a Copper, 20 January"
 subtitle: Meet your local MetEngage representatives
 categories: [events, frontpage]
 ---
