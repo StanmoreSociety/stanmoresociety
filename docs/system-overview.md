@@ -26,7 +26,7 @@ flowchart TB
         pages["Pages<br/>(website hosting)"]
     end
 
-    me(["Peter<br/>email and browser"])
+    me(["Approver<br/>email and browser"])
     public(["Public"])
 
     harrow -->|"1. Public records"| nexus
@@ -63,7 +63,7 @@ flowchart TB
 - **Issues** are discussion threads. Each assessed application has its own, keeping the assessment, our response and any letter together. We can take part entirely by email.
 - **Pages** serves the new website to the public.
 
-**Peter (email client and browser).** The human decision-maker: reads assessments, chooses our response, sends letters and approves what goes on the website. No special software is needed.
+**Approver (email client and browser).** The human decision-maker: reads assessments, chooses our response, sends letters and approves what goes on the website. No special software is needed. *Currently this is Peter Ward.*
 
 **Committee members and the public.** Members can contribute news by email. The public read the website.
 
@@ -85,11 +85,11 @@ The numbers match the diagram.
 
 **6. Assessment.** Copilot reviews the application's documents against planning policy and files an assessment as an Issue.
 
-**7. Email to Peter.** GitHub emails the assessment, and later any answer or draft letter.
+**7. Email to the Approver.** GitHub emails the assessment, and later any answer or draft letter.
 
-**8. Reply.** Peter answers by email: *object*, *support*, *neutral*, *skip*, *full review* or a question. For *object*, *support* or *neutral*, a letter is drafted and sent back to him.
+**8. Reply.** The Approver answers by email: *object*, *support*, *neutral*, *skip*, *full review* or a question. For *object*, *support* or *neutral*, a letter is drafted and sent back.
 
-**9. Comment.** Peter checks the letter and sends it to the case officer from his own email, then replies *submitted* to record it. **Nothing is sent to Harrow automatically.**
+**9. Comment.** The Approver checks the letter and sends it to the case officer from their own email, then replies *submitted* to record it. **Nothing is sent to Harrow automatically.**
 
 Every Monday an Issue also lists open applications Harrow has *not* emailed about, so any can be picked up. On the 1st of each month another summarises the previous month's applications and responses, ready for committee minutes.
 
@@ -101,7 +101,7 @@ Every Monday an Issue also lists open applications Harrow has *not* emailed abou
 
 **12. Proposals.** The post is offered as a *pull request*: a proposed change that is not yet on the website. Updates to the website's table of open planning applications are proposed the same way, checked daily.
 
-**13. Approval.** Peter reviews each proposal in his browser, then merges (accepts) or closes (discards) it. He can make other website changes here too.
+**13. Approval.** The Approver reviews each proposal in a browser, then merges (accepts) or closes (discards) it. Other website changes can be made here too.
 
 **14. Publishing.** Merging makes Actions rebuild the website and release it through Pages.
 
