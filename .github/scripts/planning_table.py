@@ -12,13 +12,20 @@ import zoneinfo
 
 OUTPUT = pathlib.Path(__file__).resolve().parents[2] / "_data" / "planning.json"
 CLOSED = {"decided", "withdrawn"}
+# Public comment counts for little on these: they turn on whether legal limits are met.
+OMITTED = {"lawful_development", "prior_approval"}
 PORTAL = "https://planningsearch.harrow.gov.uk/"
 LEAD_IN = re.compile(r"^(The (proposal|application) is for|The applicant (seeks|proposes))\s+", re.IGNORECASE)
 
 
 def listed(case, today):
-    """Valid, undecided applications whose comment date has not passed."""
-    return bool(case.get("date_validated")) and case["status"] not in CLOSED and case["deadline"] >= today.isoformat()
+    """Valid, undecided applications whose comment date has not passed, where comment is worthwhile."""
+    return (
+        bool(case.get("date_validated"))
+        and case.get("application_type") not in OMITTED
+        and case["status"] not in CLOSED
+        and case["deadline"] >= today.isoformat()
+    )
 
 
 def words(value):

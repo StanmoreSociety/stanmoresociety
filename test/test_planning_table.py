@@ -30,6 +30,8 @@ class PlanningTableTest(unittest.TestCase):
         self.assertFalse(listed(deadline="2026-12-21"))
         self.assertFalse(listed(status="decided"))
         self.assertFalse(listed(status="withdrawn"))
+        self.assertFalse(listed(application_type="lawful_development"))
+        self.assertFalse(listed(application_type="prior_approval"))
 
     def test_row_publishes_nothing_private(self):
         row = planning_table.row(CASE)

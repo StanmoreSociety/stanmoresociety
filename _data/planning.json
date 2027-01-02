@@ -2,24 +2,6 @@
  "updated": "2027-01-02",
  "applications": [
   {
-   "reference": "PL/3284/26",
-   "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234857",
-   "address": "STANMORE STATION CAR PARK London Road, Stanmore, Harrow",
-   "summary": "Prior approval application: Installation of solar panels to urban canopy roofs",
-   "status": "Pending consideration",
-   "comments_by": "2027-01-04",
-   "estimated": true
-  },
-  {
-   "reference": "PL/3286/26",
-   "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234859",
-   "address": "STANMORE STATION CAR PARK London Road, Stanmore, Harrow",
-   "summary": "Certificate of lawful development (proposed): Installation of 10no. electric vehicle charging bays (including 2 accessible bays) including 6no. electric vehicle charging upstands (2.1m in height) Installation of a UK Power Networks substation (3m in height by 3m in length/width) and switch room enclosure (2m in height 3.4m in length and 2.45m in width)",
-   "status": "Pending consideration",
-   "comments_by": "2027-01-04",
-   "estimated": true
-  },
-  {
    "reference": "PL/3304/26",
    "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234867",
    "address": "105 Drummond Drive, Stanmore, Harrow, HA7 3PP",
@@ -29,39 +11,12 @@
    "estimated": true
   },
   {
-   "reference": "PL/3306/26",
-   "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234875",
-   "address": "HERIOTS WOOD The Common, Stanmore, Harrow, HA7 3HT",
-   "summary": "Certificate of Lawful Proposed Development: Single storey oubuilding to rear for use as games room",
-   "status": "Pending consideration",
-   "comments_by": "2027-01-05",
-   "estimated": true
-  },
-  {
-   "reference": "PL/3316/26",
-   "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234886",
-   "address": "44 Anmersh Grove, Stanmore, Harrow, HA7 1PA",
-   "summary": "Single storey rear extension: 6.00 metres deep, 3.00 metres maximum height and 3.00 metres high to the eaves",
-   "status": "Pending consideration",
-   "comments_by": "2027-01-06",
-   "estimated": true
-  },
-  {
    "reference": "PL/3317/26",
    "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234881",
    "address": "32 Embry Way, Stanmore, Harrow, HA7 3AZ",
    "summary": "Alterations and extensions to roof to raise the ridge height; construction of rear dormers and extension of the hipped roof over the front bay window to create additional habitable accommodation; relocation of the entrance door to the front elevation; installation of rooflights in the front, side and rear roof slopes; external alterations",
    "status": "Pending consideration",
    "comments_by": "2027-01-06",
-   "estimated": true
-  },
-  {
-   "reference": "PL/3307/26",
-   "url": "https://planningsearch.harrow.gov.uk/planning/index.html?fa=getApplication&id=234922",
-   "address": "58 Taunton Way, Stanmore, Harrow, HA7 1DG",
-   "summary": "Certificate of Lawful Development (Existing): Use of the property as a 5 person use class C4 small House in Multiple Occupation (HMO)",
-   "status": "Pending consideration",
-   "comments_by": "2027-01-08",
    "estimated": true
   },
   {
