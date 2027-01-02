@@ -24,10 +24,11 @@ Open the address printed by Jekyll (normally <http://127.0.0.1:4000/>). Stop the
 - Newsletter PDFs are stored in `assets/documents/` and listed in `newsletters.html`.
 - News items are in `_posts`, with their publication dates, categories and original `/blog/...` paths. Add a dated Markdown or HTML file to publish a new item in a future build.
 - Photographs and other site assets are in `assets/`; the CSS is in `assets/css/style.css`.
-- Cards share five pastel tints, defined at the top of the CSS: `--leaf`, `--sky`, `--stone`, `--heather` and `--brick`. Grids cycle through them in that order; councillors are all `--brick`.
+- Cards share six pastel tints, defined at the top of the CSS: `--leaf`, `--sky`, `--stone`, `--heather`, `--brick` and `--straw`. Grids cycle through them in that order; councillors are all `--brick`.
 - The four green-space card photographs are temporary images in `assets/images/green-spaces/`; replace the image paths in `planning.html` when local photographs are available.
 - Source Sans 3 and Source Serif 4 are hosted locally in `assets/fonts/`, alongside their Open Font License notices.
 - Site details and an optional GitHub Pages `baseurl` are in `_config.yml`.
+- Search engines and link previews: give each page a one-sentence `description` in its front matter (posts use their first paragraph). `jekyll-seo-tag` writes titles and canonical addresses, and `jekyll-sitemap` creates `sitemap.xml` and `robots.txt`. The publish workflow takes the site address from the Pages settings, so run it again after changing the domain. The favicon is the acorn (`favicon.ico`, `assets/images/icon-192.png` and `apple-touch-icon.png`), and `assets/images/share.jpg` is the default sharing picture.
 
 The site is a reconstruction, not an export of the original Strikingly design or editor. Check content, image rights, links, presentation and accessibility before making it live.
 

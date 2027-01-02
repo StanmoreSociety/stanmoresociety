@@ -26,8 +26,12 @@ jobs:
           ruby-version: '4.0'
           bundler-cache: true
       - name: Build site
-        run: bundle exec jekyll build --baseurl "$BASE_PATH"
+        # The site address comes from Pages settings, so a custom domain is picked up automatically.
+        run: |
+          echo "url: '$ORIGIN'" > _config_pages.yml
+          bundle exec jekyll build --config _config.yml,_config_pages.yml --baseurl "$BASE_PATH"
         env:
+          ORIGIN: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           JEKYLL_ENV: production
       - uses: actions/upload-pages-artifact@v3
