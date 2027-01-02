@@ -9,10 +9,11 @@ The system does two jobs: it **watches planning applications** in HA7 and helps 
 ```mermaid
 flowchart TB
     committee(["Committee members"])
-    harrow["Harrow Council<br/>planning portal and case officers"]
+    harrow["Harrow Council<br/>planning portal"]
+    officers["Harrow Council<br/>case officers"]
     nexus["PlanNexus"]
 
-    subgraph addresses["ImprovMX: Society email addresses"]
+    subgraph addresses["ImprovMX"]
         blogmail["blog-posts@"]
         planmail["planning@"]
     end
@@ -40,7 +41,7 @@ flowchart TB
     actions -->|"6. Assessments and letters"| planning
     planning -->|"7. Emails"| me
     me -->|"8. Replies"| planning
-    me -->|"9. Comment letter"| harrow
+    me -->|"9. Comment letter"| officers
     committee -->|"10. Drafts and photos"| blogmail
     blogmail -->|"11. Delivered"| gmail
     actions -->|"12. Proposes"| proposed
@@ -53,7 +54,9 @@ flowchart TB
 
 ## Who and what is involved
 
-**Harrow planning portal.** The council's official public record of planning applications, documents and decisions. Harrow also emails us about some applications, and its case officers receive our comments. We do not control it.
+**Harrow planning portal.** The council's official public record of planning applications, documents and decisions. Harrow also emails us about some applications. We do not control it.
+
+**Harrow case officers.** The council staff who handle each application and receive our comments.
 
 **Society email addresses (ImprovMX).** ImprovMX is an email forwarding service. It provides two addresses on our own domain: **planning@stanmoresociety.org.uk** for Harrow's notifications, and **blog-posts@stanmoresociety.org.uk** for members' drafts. It passes mail for both to the Gmail inbox, so senders only need to know a Society address.
 
