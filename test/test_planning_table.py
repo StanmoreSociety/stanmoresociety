@@ -47,6 +47,11 @@ class PlanningTableTest(unittest.TestCase):
         self.assertEqual(planning_table.row(case)["summary"], "Rear dormer")
         self.assertEqual(planning_table.row(case | {"work": "A dormer."})["summary"], "A dormer.")
 
+    def test_summary_drops_the_lead_in(self):
+        for work in ("The proposal is for a dormer.", "The applicant seeks a dormer."):
+            self.assertEqual(planning_table.summary({"work": work}), "A dormer.")
+        self.assertIsNone(planning_table.summary({}))
+
 
 if __name__ == "__main__":
     unittest.main()

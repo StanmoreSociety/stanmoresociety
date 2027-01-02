@@ -7,12 +7,14 @@ import calendar
 import datetime as dt
 import json
 import pathlib
+import re
 import sys
 import zoneinfo
 
 OUTPUT = pathlib.Path(__file__).resolve().parents[2] / "_data" / "planning.json"
 CLOSED = {"decided", "withdrawn"}
 PORTAL = "https://planningsearch.harrow.gov.uk/"
+LEAD_IN = re.compile(r"^(The (proposal|application) is for|The applicant (seeks|proposes))\s+", re.IGNORECASE)
 
 
 def month_before(day):
@@ -33,14 +35,21 @@ def words(value):
     return value.replace("_", " ").capitalize() if value else None
 
 
+def summary(case):
+    # The sentence from the assessment; Harrow's description until there is one.
+    text = case.get("work") or case.get("description")
+    # "The proposal is for a dormer" reads better in a table as "A dormer".
+    text = LEAD_IN.sub("", text or "")
+    return text[:1].upper() + text[1:] or None
+
+
 def row(case):
     url = case.get("source_url") or ""
     return {
         "reference": case["reference"],
         "url": url if url.startswith(PORTAL) else None,
         "address": case["address"],
-        # The sentence from the assessment; Harrow's description until there is one.
-        "summary": case.get("work") or case.get("description"),
+        "summary": summary(case),
         "status": words(case["status"]),
         "comments_by": case["deadline"],
         # Without Harrow's email the date is planning-watch's own estimate.
