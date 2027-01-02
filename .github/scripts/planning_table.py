@@ -39,6 +39,8 @@ def row(case):
         "reference": case["reference"],
         "url": url if url.startswith(PORTAL) else None,
         "address": case["address"],
+        # The sentence from the assessment; Harrow's description until there is one.
+        "summary": case.get("work") or case.get("description"),
         "status": words(case["status"]),
         "comments_by": case["deadline"],
         # Without Harrow's email the date is planning-watch's own estimate.

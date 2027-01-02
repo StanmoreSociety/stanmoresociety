@@ -18,7 +18,7 @@ description: Planning applications in HA7, protecting Stanmore's Green Belt and 
       {% for item in planning.applications %}
       <tr>
         <th scope="row">{% if item.url %}<a href="{{ item.url | escape }}">{{ item.reference | escape }}</a>{% else %}{{ item.reference | escape }}{% endif %}</th>
-        <td data-label="Address">{{ item.address | escape }}</td>
+        <td data-label="Address">{{ item.address | escape }}{% if item.summary %}<span class="planning-summary">{{ item.summary | escape }}</span>{% endif %}</td>
         <td data-label="Status">{{ item.status | escape }}</td>
         <td data-label="Comments by">{{ item.comments_by | date: "%-d %b %Y" }}{% if item.estimated %} <small>(estimated)</small>{% endif %}</td>
         <td data-label="Harrow decision">{% if item.decision %}{{ item.decision | escape }}{% if item.decision_date %} <small>{{ item.decision_date | date: "%-d %b %Y" }}</small>{% endif %}{% else %}Not yet known{% endif %}</td>

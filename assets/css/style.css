@@ -143,6 +143,7 @@ nav .nav-join:hover { color: white; background: var(--deep-green); }
 .planning-table tbody tr:nth-child(even) { background: var(--pale); }
 .planning-table tbody th { white-space: nowrap; }
 .planning-table small { color: var(--muted); white-space: nowrap; }
+.planning-summary { display: block; margin-top: .25rem; color: var(--muted); font-size: .9rem; }
 .table-note { color: var(--muted); font-size: .9rem; }
 .flag-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.25rem; }
 .flag-card { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.5rem; }
