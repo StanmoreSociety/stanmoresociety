@@ -21,8 +21,16 @@ flowchart TB
 
     subgraph github["GitHub"]
         actions["Actions<br/>(automation, with Copilot AI)"]
-        issues["Issues<br/>(private discussion threads)"]
-        repos["Repos<br/>(website: public, planning: private)"]
+
+        subgraph watch["Planning repo: planning-watch (private)"]
+            issues["Issues<br/>(one per application)"]
+            records["Application records"]
+        end
+
+        subgraph site["Website repo (public)"]
+            content["Static content<br/>(pages, news, photos)"]
+        end
+
         pages["Pages<br/>(website hosting)"]
     end
 
@@ -40,10 +48,11 @@ flowchart TB
     me -->|"9. Comment letter"| harrow
     committee -->|"10. Drafts and photos"| blogmail
     blogmail -->|"11. Delivered"| gmail
-    actions -->|"12. Records and proposed changes"| repos
-    me -->|"13. Reviews and approves"| repos
-    repos -->|"14. Publishes"| pages
-    pages -->|"15. Read"| public
+    actions -->|"12. Proposed changes"| content
+    me -->|"13. Reviews and approves"| content
+    content -->|"14. Publishes"| pages
+    records -->|"15. Open applications table"| pages
+    pages -->|"16. Read"| public
 ```
 
 ## Who and what is involved
@@ -58,10 +67,13 @@ flowchart TB
 
 **GitHub.** The online service that stores and runs everything else:
 
-- **Repos** (repositories) hold files and their full history. The website repository is *public*. The planning repository is *private*, because it holds our assessments and draft letters.
+- **Repos** (repositories) hold files and their full history. We have two, described below.
 - **Actions** runs our programs on a timetable or when something arrives. Where drafting or assessment is needed, it uses **Copilot**, GitHub's AI service, which is charged by use.
-- **Issues** are discussion threads. Each assessed application has its own, keeping the assessment, our response and any letter together. We can take part entirely by email.
-- **Pages** serves the new website to the public.
+- **Pages** serves the new website to the public. The site draws on both repositories.
+
+**Website repository (public).** Mostly fixed, or "static", content: the website's pages, news posts, photographs and documents. Changes are proposed and approved before they are published.
+
+**Planning repository, planning-watch (private).** Mostly **Issues**, which are discussion threads. Each assessed application has its own, keeping the assessment, our response and any letter together, and we can take part entirely by email. It also keeps a record of each application. It is private because it holds our assessments and draft letters.
 
 **Approver (email client and browser).** The human decision-maker: reads assessments, chooses our response, sends letters and approves what goes on the website. No special software is needed. *Currently this is Peter Ward.*
 
@@ -99,13 +111,15 @@ Every Monday an Issue also lists open applications Harrow has *not* emailed abou
 
 **11. Delivery.** The email goes on to the Gmail inbox. It is collected as in flow 5, and Copilot turns it into a short post.
 
-**12. Proposals.** The post is offered as a *pull request*: a proposed change that is not yet on the website. Updates to the website's table of open planning applications are proposed the same way, checked daily.
+**12. Proposals.** The post is offered to the website repository as a *pull request*: a proposed change that is not yet on the website.
 
 **13. Approval.** The Approver reviews each proposal in a browser, then merges (accepts) or closes (discards) it. Other website changes can be made here too.
 
 **14. Publishing.** Merging makes Actions rebuild the website and release it through Pages.
 
-**15. Reading.** The public visit the website, where the planning table links each application back to Harrow's portal.
+**15. Open applications table.** Each day the basic details of applications open for comment are taken from planning-watch for the website's planning page. Changes are proposed and approved like any other (flows 12 and 13). Assessments and letters are never copied.
+
+**16. Reading.** The public visit the website, where the planning table links each application back to Harrow's portal.
 
 ## Points the committee may ask about
 
