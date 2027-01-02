@@ -20,25 +20,22 @@ CASE = {
 
 
 class PlanningTableTest(unittest.TestCase):
-    def test_only_valid_issues_that_are_open_or_recently_decided(self):
-        today = dt.date(2027, 3, 31)
-
+    def test_only_valid_applications_open_for_comment(self):
         def listed(**changes):
-            return planning_table.listed(CASE | changes, today)
+            return planning_table.listed(CASE | changes, dt.date(2026, 12, 22))
 
         self.assertTrue(listed())
-        self.assertFalse(listed(issue=None))
+        self.assertTrue(listed(issue=None))
         self.assertFalse(listed(date_validated=None))
-        # A month before 31 March is 28 February.
-        self.assertTrue(listed(status="decided", decision_date="2027-02-28"))
-        self.assertFalse(listed(status="decided", decision_date="2027-02-27"))
+        self.assertFalse(listed(deadline="2026-12-21"))
+        self.assertFalse(listed(status="decided"))
         self.assertFalse(listed(status="withdrawn"))
 
     def test_row_publishes_nothing_private(self):
         row = planning_table.row(CASE)
         self.assertEqual(
             set(row),
-            {"reference", "url", "address", "summary", "status", "comments_by", "estimated", "decision", "decision_date"},
+            {"reference", "url", "address", "summary", "status", "comments_by", "estimated"},
         )
         self.assertEqual(row["status"], "Pending consideration")
 

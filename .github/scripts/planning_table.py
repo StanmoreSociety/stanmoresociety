@@ -3,7 +3,6 @@
 planning-watch is private and this repository is public: copy only the fields listed in row().
 """
 
-import calendar
 import datetime as dt
 import json
 import pathlib
@@ -17,18 +16,9 @@ PORTAL = "https://planningsearch.harrow.gov.uk/"
 LEAD_IN = re.compile(r"^(The (proposal|application) is for|The applicant (seeks|proposes))\s+", re.IGNORECASE)
 
 
-def month_before(day):
-    year, month = (day.year, day.month - 1) if day.month > 1 else (day.year - 1, 12)
-    return day.replace(year=year, month=month, day=min(day.day, calendar.monthrange(year, month)[1]))
-
-
 def listed(case, today):
-    """Applications with an issue that are valid, and undecided or decided in the past month."""
-    if case.get("issue") is None or not case.get("date_validated"):
-        return False
-    if case["status"] not in CLOSED:
-        return True
-    return (case.get("decision_date") or "") >= month_before(today).isoformat()
+    """Valid, undecided applications whose comment date has not passed."""
+    return bool(case.get("date_validated")) and case["status"] not in CLOSED and case["deadline"] >= today.isoformat()
 
 
 def words(value):
@@ -54,8 +44,6 @@ def row(case):
         "comments_by": case["deadline"],
         # Without Harrow's email the date is planning-watch's own estimate.
         "estimated": not case.get("letter_date"),
-        "decision": case.get("decision_text") or words(case.get("decision")),
-        "decision_date": case.get("decision_date"),
     }
 
 
@@ -64,7 +52,7 @@ def table(source, today):
     if not paths:
         raise SystemExit(f"No applications found under {source}")
     rows = [row(c) for c in (json.loads(p.read_text()) for p in paths) if listed(c, today)]
-    return sorted(rows, key=lambda r: (r["comments_by"], r["reference"]), reverse=True)
+    return sorted(rows, key=lambda r: (r["comments_by"], r["reference"]))
 
 
 def main(source, output=OUTPUT):
