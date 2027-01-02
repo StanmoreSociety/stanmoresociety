@@ -48,8 +48,8 @@ flowchart TB
     actions -->|"12. Proposes"| proposed
     editor -->|"13. Reviews and approves"| proposed
     proposed -->|"14. Accepted"| content
-    content -->|"15. Publishes"| pages
     planning -->|"16. Open applications table"| pages
+    content -->|"15. Publishes"| pages
     pages -->|"17. Read"| public
 ```
 
