@@ -40,7 +40,7 @@ The flag calendar checks can be run with `node --test test/flag-days.test.js`.
 
 ## Blog by email
 
-Committee members can email a rough draft, a photo or a poster to the blog mailbox. About every half hour, `.github/workflows/blog-inbox.yml` collects new mail, has Copilot write a short post and opens a pull request. Merging it publishes the post; closing it discards it.
+Committee members can email a rough draft, a photo or a poster to the blog mailbox. Every so often, `.github/workflows/blog-inbox.yml` collects new mail, has Copilot write a short post and opens a pull request. Merging it publishes the post; closing it discards it.
 
 **Sending:** write the gist in the subject and body, and attach any pictures (JPEG, PNG or iPhone HEIC) or a Word document. Pictures that an email only links to, as forwarded newsletters often do, are downloaded. PDFs, pictures inside Word documents and links you have to click are not used. Very small pictures and linked banners are taken to be decoration, so send photos at medium size or larger. For a coming event, include the date, which goes in the post's title. Check that the pull request includes the right pictures, and that we may publish them.
 
@@ -67,6 +67,17 @@ It may be redirected or sent by Harrow (`harrow.gov.uk`), or forwarded by anyone
 3. In **Settings → Actions → General**, tick **Allow GitHub Actions to create and approve pull requests** (the organisation may have to allow it first). Approval by a code owner is still required to merge.
 
 Until the mailbox secrets exist, the workflow does nothing. GitHub pauses scheduled workflows in a public repository after 60 days without activity; re-enable it from the **Actions** tab. To run it at once, use **Run workflow** there.
+
+### Prompt collection
+
+The workflow is scheduled every half hour, but GitHub often runs it hours late or skips runs. To collect mail within about 15 minutes, set up `.github/scripts/mail_trigger.gs` once:
+
+1. Signed in to GitHub, create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new): resource owner `StanmoreSociety`, only the `stanmoresociety` repository, permission **Actions: read and write**. GitHub emails you before it expires.
+2. Signed in to Google as the blog mailbox, create a project at [script.google.com](https://script.google.com) and replace the contents of `Code.gs` with the script.
+3. In **Project Settings → Script properties**, add `GITHUB_TOKEN` with the token as its value. Do not put the token in the code.
+4. In the editor, choose `setUp` and press **Run**, then allow access to the mail and to GitHub. Google warns that the app is unverified because it is your own script: choose **Advanced** to continue.
+
+`setUp` starts one workflow run straight away, so check that it appears in the **Actions** tab. From then on, the script looks at the inbox every 15 minutes and starts the workflow only if mail is there. When the token expires, replace the script property. To stop it, delete the trigger under **Triggers** in Apps Script.
 
 ### Testing
 
