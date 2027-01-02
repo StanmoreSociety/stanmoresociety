@@ -37,9 +37,8 @@ class PlanningTableTest(unittest.TestCase):
         row = planning_table.row(CASE)
         self.assertEqual(
             set(row),
-            {"reference", "url", "address", "summary", "status", "comments_by", "estimated"},
+            {"reference", "url", "address", "summary", "comments_by", "estimated"},
         )
-        self.assertEqual(row["status"], "Pending consideration")
 
     def test_summary_falls_back_to_harrows_description(self):
         case = CASE | {"description": "Rear dormer"}

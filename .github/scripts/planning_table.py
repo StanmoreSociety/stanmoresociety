@@ -28,10 +28,6 @@ def listed(case, today):
     )
 
 
-def words(value):
-    return value.replace("_", " ").capitalize() if value else None
-
-
 def summary(case):
     # The sentence from the assessment; Harrow's description until there is one.
     text = case.get("work") or case.get("description")
@@ -47,7 +43,6 @@ def row(case):
         "url": url if url.startswith(PORTAL) else None,
         "address": case["address"],
         "summary": summary(case),
-        "status": words(case["status"]),
         "comments_by": case["deadline"],
         # Without Harrow's email the date is planning-watch's own estimate.
         "estimated": not case.get("letter_date"),
