@@ -2,6 +2,8 @@
 
 *Overview for the committee, January 2027*
 
+This describes the **target arrangement**. Not everything is in place yet: see *Status* at the end.
+
 The system does two jobs: it **watches planning applications** in HA7 and helps us respond to them, and it **runs a new website** that committee members can contribute to by email. Software does the collecting and drafting; a person decides what is published or sent to Harrow.
 
 ```mermaid
@@ -9,6 +11,12 @@ flowchart TB
     committee(["Committee members"])
     harrow["Harrow Council<br/>planning portal and case officers"]
     nexus["PlanNexus"]
+
+    subgraph addresses["Society email addresses"]
+        blogmail["blog-posts@"]
+        planmail["planning@"]
+    end
+
     gmail["Gmail inbox"]
 
     subgraph github["GitHub"]
@@ -23,27 +31,30 @@ flowchart TB
 
     harrow -->|"1. Public records"| nexus
     nexus -->|"2. Daily check and documents"| actions
-    harrow -->|"3. Notification email"| me
-    me -->|"4. Forwards it"| gmail
+    harrow -->|"3. Notification email"| planmail
+    planmail -->|"4. Delivered"| gmail
     gmail -->|"5. Collected"| actions
     actions -->|"6. Assessments and letters"| issues
     issues -->|"7. Emails"| me
     me -->|"8. Replies"| issues
     me -->|"9. Comment letter"| harrow
-    committee -->|"10. Drafts and photos"| gmail
-    actions -->|"11. Records and proposed changes"| repos
-    me -->|"12. Reviews and approves"| repos
-    repos -->|"13. Publishes"| pages
-    pages -->|"14. Read"| public
+    committee -->|"10. Drafts and photos"| blogmail
+    blogmail -->|"11. Delivered"| gmail
+    actions -->|"12. Records and proposed changes"| repos
+    me -->|"13. Reviews and approves"| repos
+    repos -->|"14. Publishes"| pages
+    pages -->|"15. Read"| public
 ```
 
 ## Who and what is involved
 
 **Harrow planning portal.** The council's official public record of planning applications, documents and decisions. Harrow also emails us about some applications, and its case officers receive our comments. We do not control it.
 
+**Society email addresses.** Two addresses on our own domain: **planning@stanmoresociety.org.uk** for Harrow's notifications, and **blog-posts@stanmoresociety.org.uk** for members' drafts. Both deliver to the Gmail inbox, so senders only need to know a Society address.
+
 **PlanNexus.** An outside service that gathers council planning data and offers it in a form software can read. We use it to find applications and download their documents. Our public planning page credits it: "Harrow data sourced via PlanNexus.io".
 
-**Gmail inbox.** A dedicated mailbox that receives blog drafts and forwarded Harrow emails. A small Google script checks it every 15 minutes and wakes the automation when mail is waiting.
+**Gmail inbox.** A dedicated mailbox that receives everything sent to those two addresses. A small Google script checks it every 15 minutes and wakes the automation when mail is waiting.
 
 **GitHub.** The online service that stores and runs everything else:
 
@@ -66,9 +77,9 @@ The numbers match the diagram.
 
 **2. Daily check.** Early each morning, Actions asks PlanNexus what is new or changed in HA7 and records it. This step uses no AI. Documents are downloaded when an application is to be assessed.
 
-**3. Notification.** Harrow emails us about an application.
+**3. Notification.** Harrow emails planning@ about an application.
 
-**4. Forwarding.** That email is forwarded to the Gmail inbox.
+**4. Delivery.** The email goes straight on to the Gmail inbox. Nobody has to forward it.
 
 **5. Collection.** Actions reads the mail and passes Harrow's notice to the planning system, which notes the comment date and case officer and, if comments are still open, starts an assessment.
 
@@ -84,15 +95,17 @@ Every Monday an Issue also lists open applications Harrow has *not* emailed abou
 
 ### Website and blog
 
-**10. Contributions.** A listed committee member emails a rough draft, photo or poster to the Gmail inbox. It is collected as in flow 5, and Copilot turns it into a short post.
+**10. Contributions.** A listed committee member emails a rough draft, photo or poster to blog-posts@.
 
-**11. Proposals.** The post is offered as a *pull request*: a proposed change that is not yet on the website. Updates to the website's table of open planning applications are proposed the same way, checked daily.
+**11. Delivery.** The email goes on to the Gmail inbox. It is collected as in flow 5, and Copilot turns it into a short post.
 
-**12. Approval.** Peter reviews each proposal in his browser, then merges (accepts) or closes (discards) it. He can make other website changes here too.
+**12. Proposals.** The post is offered as a *pull request*: a proposed change that is not yet on the website. Updates to the website's table of open planning applications are proposed the same way, checked daily.
 
-**13. Publishing.** Merging makes Actions rebuild the website and release it through Pages.
+**13. Approval.** Peter reviews each proposal in his browser, then merges (accepts) or closes (discards) it. He can make other website changes here too.
 
-**14. Reading.** The public visit the website, where the planning table links each application back to Harrow's portal.
+**14. Publishing.** Merging makes Actions rebuild the website and release it through Pages.
+
+**15. Reading.** The public visit the website, where the planning table links each application back to Harrow's portal.
 
 ## Points the committee may ask about
 
@@ -100,4 +113,4 @@ Every Monday an Issue also lists open applications Harrow has *not* emailed abou
 - **Privacy.** Assessments and draft letters are private. Anything emailed as a blog draft can be seen publicly *before* approval, so nothing confidential should be sent.
 - **Cost.** AI use is metered: roughly US$0.30 to $0.90 for a full assessment and about US$1.10 for a letter. PlanNexus access is a separate subscription.
 - **Dependency.** The system currently relies on one person to approve and send.
-- **Status.** The new website is at <https://stanmoresociety.github.io/stanmoresociety/>. It has not yet replaced www.stanmoresociety.org.uk.
+- **Status.** The planning watch and blog-by-email are running. Still to do: set up planning@ and blog-posts@ (until then, emails go to the Gmail inbox directly or are forwarded by hand), and have the new website, now at <https://stanmoresociety.github.io/stanmoresociety/>, replace www.stanmoresociety.org.uk.
